@@ -1,0 +1,575 @@
+{
+  "checks": {
+    "window.__ready": {
+      "pass": true,
+      "detail": ""
+    },
+    "canvas#viewport size ~ viewport": {
+      "pass": true,
+      "detail": "1600x900 vs 1600x900"
+    },
+    "webgl2 context": {
+      "pass": true,
+      "detail": ""
+    },
+    "draw calls > 0 and triangles > 0": {
+      "pass": true,
+      "detail": "calls=293 tris=97571"
+    },
+    "visible + submerged == 19": {
+      "pass": true,
+      "detail": "10+9"
+    },
+    "visible == 10 at simTime 0": {
+      "pass": true,
+      "detail": "10"
+    },
+    "bridge clearance text contains 0.062": {
+      "pass": true,
+      "detail": "东拱最低采样净空 0.062 m"
+    },
+    "non-blank 01_overview_day": {
+      "pass": true,
+      "detail": "std=[64.2, 59.1, 56.8] topcolour=0.209"
+    },
+    "showcase 0 moved 4.8 m +-0.3 along loop": {
+      "pass": true,
+      "detail": "ds=4.800 chord=4.800"
+    },
+    "shot 02 differs from 01 (MAD > 0.5)": {
+      "pass": true,
+      "detail": "2.69"
+    },
+    "non-blank 03_v1_guide_board": {
+      "pass": true,
+      "detail": "std=[63.6, 60.2, 60.9] topcolour=0.087"
+    },
+    "non-blank 04_v2_pavilion_bamboo": {
+      "pass": true,
+      "detail": "std=[84.3, 81.5, 79.3] topcolour=0.060"
+    },
+    "non-blank 05_v3_stone_bridge": {
+      "pass": true,
+      "detail": "std=[58.0, 59.9, 64.0] topcolour=0.017"
+    },
+    "non-blank 06_v4_tier1_cascade": {
+      "pass": true,
+      "detail": "std=[59.2, 56.7, 56.1] topcolour=0.023"
+    },
+    "non-blank 07_v5_theme_board": {
+      "pass": true,
+      "detail": "std=[59.7, 58.1, 59.8] topcolour=0.076"
+    },
+    "non-blank 08_v6_arch_haunch": {
+      "pass": true,
+      "detail": "std=[53.4, 48.9, 49.0] topcolour=0.014"
+    },
+    "non-blank 09_follow_showcase": {
+      "pass": true,
+      "detail": "std=[53.2, 51.4, 49.9] topcolour=0.023"
+    },
+    "follow camera moves over 30 s": {
+      "pass": true,
+      "detail": "7.28 m"
+    },
+    "night darker (ratio < 0.7)": {
+      "pass": true,
+      "detail": "day=162.7 night=60.9"
+    },
+    "night vs day MAD > 10": {
+      "pass": true,
+      "detail": "99.4"
+    },
+    "non-blank 10_overview_night": {
+      "pass": true,
+      "detail": "std=[34.2, 30.9, 30.6] topcolour=0.212"
+    },
+    "non-blank 11_v4_night": {
+      "pass": true,
+      "detail": "std=[57.1, 52.7, 49.9] topcolour=0.004"
+    },
+    "non-blank 12_dusk_v3": {
+      "pass": true,
+      "detail": "std=[60.3, 47.8, 44.8] topcolour=0.011"
+    },
+    "non-blank 13_xray_overview": {
+      "pass": true,
+      "detail": "std=[58.3, 56.8, 55.3] topcolour=0.210"
+    },
+    "non-blank 14_xray_section_AA": {
+      "pass": true,
+      "detail": "std=[53.7, 54.2, 54.5] topcolour=0.302"
+    },
+    "non-blank 15_section_BB": {
+      "pass": true,
+      "detail": "std=[58.0, 56.4, 55.5] topcolour=0.256"
+    },
+    "layers off changes image (MAD > 0.5)": {
+      "pass": true,
+      "detail": "11.03"
+    },
+    "speed state == 40": {
+      "pass": true,
+      "detail": "40"
+    },
+    "sim advances >= 15x real time at speed-40": {
+      "pass": true,
+      "detail": "40.0x"
+    },
+    "tod-night -> timeOfDay == night": {
+      "pass": true,
+      "detail": "night"
+    },
+    "toggle-xray toggles twice": {
+      "pass": true,
+      "detail": "False->True->False"
+    },
+    "view-v3 -> viewLabel contains V3": {
+      "pass": true,
+      "detail": "V3 一级望东石拱桥"
+    },
+    "auto-tour moves camera": {
+      "pass": true,
+      "detail": "29.18 m, autoTour=True"
+    },
+    "btn-play pauses": {
+      "pass": true,
+      "detail": "False"
+    },
+    "simTime frozen while paused": {
+      "pass": true,
+      "detail": "350.1831 -> 350.1831"
+    },
+    "non-blank 17_hud_click_flow": {
+      "pass": true,
+      "detail": "std=[64.2, 59.1, 56.8] topcolour=0.209"
+    },
+    "HUD visible in final shot": {
+      "pass": true,
+      "detail": "tele-fps"
+    },
+    "no console errors": {
+      "pass": true,
+      "detail": "0"
+    },
+    "no page errors": {
+      "pass": true,
+      "detail": "0"
+    },
+    "no failed requests / HTTP>=400": {
+      "pass": true,
+      "detail": "0"
+    }
+  },
+  "metrics": {
+    "webgl": {
+      "cw": 1600,
+      "ch": 900,
+      "iw": 1600,
+      "ih": 900,
+      "webgl2": true,
+      "calls": 293,
+      "triangles": 97571,
+      "points": 210,
+      "lines": 50,
+      "maxTextures": 16,
+      "maxTextureSize": 16384,
+      "precision": "highp",
+      "isWebGL2": true,
+      "maxAttributes": 16,
+      "programs": 29,
+      "geometries": 152,
+      "textures": 7
+    },
+    "step_seconds": {
+      "webgl": 0.0,
+      "telemetry": 0.1,
+      "shots-day": 5.6,
+      "follow": 0.7,
+      "night": 2.9,
+      "xray-section-layers": 16.3,
+      "hud-click-flow": 10.5
+    },
+    "telemetry_t0": {
+      "visibleShowcases": 10,
+      "submergedShowcases": 9,
+      "litShowcases": 10,
+      "liftZ": -0.9988794955000111,
+      "cupsActive": 13,
+      "fps": 0,
+      "simTime": 0.11249999999995453,
+      "viewLabel": "鸟瞰全景"
+    },
+    "tele_clearance_text": "东拱最低采样净空 0.062 m",
+    "nonblank": {
+      "01_overview_day": {
+        "std": [
+          64.19,
+          59.06,
+          56.77
+        ],
+        "distinct_frac": 0.1216,
+        "top_colour_frac": 0.2091
+      },
+      "03_v1_guide_board": {
+        "std": [
+          63.62,
+          60.18,
+          60.91
+        ],
+        "distinct_frac": 0.1397,
+        "top_colour_frac": 0.0866
+      },
+      "04_v2_pavilion_bamboo": {
+        "std": [
+          84.29,
+          81.51,
+          79.26
+        ],
+        "distinct_frac": 0.0813,
+        "top_colour_frac": 0.0595
+      },
+      "05_v3_stone_bridge": {
+        "std": [
+          58.02,
+          59.86,
+          64.0
+        ],
+        "distinct_frac": 0.1564,
+        "top_colour_frac": 0.017
+      },
+      "06_v4_tier1_cascade": {
+        "std": [
+          59.19,
+          56.71,
+          56.09
+        ],
+        "distinct_frac": 0.1808,
+        "top_colour_frac": 0.0228
+      },
+      "07_v5_theme_board": {
+        "std": [
+          59.68,
+          58.1,
+          59.83
+        ],
+        "distinct_frac": 0.1572,
+        "top_colour_frac": 0.0764
+      },
+      "08_v6_arch_haunch": {
+        "std": [
+          53.4,
+          48.92,
+          49.01
+        ],
+        "distinct_frac": 0.1433,
+        "top_colour_frac": 0.014
+      },
+      "09_follow_showcase": {
+        "std": [
+          53.23,
+          51.41,
+          49.87
+        ],
+        "distinct_frac": 0.1428,
+        "top_colour_frac": 0.0232
+      },
+      "10_overview_night": {
+        "std": [
+          34.15,
+          30.87,
+          30.63
+        ],
+        "distinct_frac": 0.1728,
+        "top_colour_frac": 0.2122
+      },
+      "11_v4_night": {
+        "std": [
+          57.1,
+          52.66,
+          49.93
+        ],
+        "distinct_frac": 0.2859,
+        "top_colour_frac": 0.0038
+      },
+      "12_dusk_v3": {
+        "std": [
+          60.28,
+          47.81,
+          44.84
+        ],
+        "distinct_frac": 0.2132,
+        "top_colour_frac": 0.011
+      },
+      "13_xray_overview": {
+        "std": [
+          58.26,
+          56.76,
+          55.28
+        ],
+        "distinct_frac": 0.1299,
+        "top_colour_frac": 0.21
+      },
+      "14_xray_section_AA": {
+        "std": [
+          53.65,
+          54.21,
+          54.54
+        ],
+        "distinct_frac": 0.0866,
+        "top_colour_frac": 0.302
+      },
+      "15_section_BB": {
+        "std": [
+          58.02,
+          56.45,
+          55.48
+        ],
+        "distinct_frac": 0.0766,
+        "top_colour_frac": 0.2555
+      },
+      "17_hud_click_flow": {
+        "std": [
+          64.23,
+          59.07,
+          56.81
+        ],
+        "distinct_frac": 0.1218,
+        "top_colour_frac": 0.2091
+      }
+    },
+    "showcase0_motion": {
+      "before": {
+        "x": 23.175,
+        "y": 8.649999999999999,
+        "z": -0.8000000000000002,
+        "phase": "upper_drift",
+        "visible": true,
+        "s": 0
+      },
+      "after": {
+        "x": 18.375000000000004,
+        "y": 8.649999999999999,
+        "z": -0.8000000000000002,
+        "phase": "upper_drift",
+        "visible": true,
+        "s": 4.799999999999997
+      },
+      "ds": 4.799999999999997,
+      "chord": 4.799999999999997,
+      "perimeter": 46.79867228626928
+    },
+    "diff_01_02": 2.6890400462962964,
+    "follow": {
+      "cam_before": [
+        29.95,
+        2.95000000000001,
+        1.0999999999999952
+      ],
+      "cam_after": [
+        23.308468755571646,
+        5.4466547346731895,
+        -0.5477719336192347
+      ],
+      "telemetry": {
+        "visibleShowcases": 9,
+        "submergedShowcases": 10,
+        "litShowcases": 9,
+        "liftZ": -0.999963008000002,
+        "cupsActive": 13,
+        "fps": 119.21319292668358,
+        "simTime": 150,
+        "viewLabel": "跟随浮出展柜 #18（上轨漂移）"
+      },
+      "state": {
+        "simTime": 150,
+        "speed": 15,
+        "playing": false,
+        "timeOfDay": "day",
+        "xray": false,
+        "section": {
+          "mode": "none",
+          "value": 12.3,
+          "flip": false
+        },
+        "layers": {
+          "colonnade": true,
+          "water": true,
+          "showcases": true,
+          "bridge": true,
+          "bamboo": true,
+          "boards": true,
+          "cups": true,
+          "terrain": true,
+          "pavilions": true,
+          "stair_lift": true,
+          "hidden": true,
+          "lighting": true
+        },
+        "liftEnabled": true,
+        "autoTour": false,
+        "viewLabel": "跟随浮出展柜 #18（上轨漂移）"
+      }
+    },
+    "night": {
+      "lum_day": 162.71086180555557,
+      "lum_night": 60.936020138888885,
+      "ratio": 0.37450493140223967,
+      "mad": 99.40951805555555
+    },
+    "layers_off_mad": 11.033303240740741,
+    "speed40_ratio": 39.96294123057742,
+    "tele_time_text": "t = 60.2 s（01:00 / 19:29）"
+  },
+  "warnings": [],
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "screenshots": [
+    {
+      "file": "01_overview_day.png",
+      "size": [
+        1600,
+        900
+      ],
+      "bytes": 768688
+    },
+    {
+      "file": "02_overview_day_t+120s.png",
+      "size": [
+        1600,
+        900
+      ],
+      "bytes": 770364
+    },
+    {
+      "file": "03_v1_guide_board.png",
+      "size": [
+        1600,
+        900
+      ],
+      "bytes": 595353
+    },
+    {
+      "file": "04_v2_pavilion_bamboo.png",
+      "size": [
+        1600,
+        900
+      ],
+      "bytes": 484975
+    },
+    {
+      "file": "05_v3_stone_bridge.png",
+      "size": [
+        1600,
+        900
+      ],
+      "bytes": 685627
+    },
+    {
+      "file": "06_v4_tier1_cascade.png",
+      "size": [
+        1600,
+        900
+      ],
+      "bytes": 920843
+    },
+    {
+      "file": "07_v5_theme_board.png",
+      "size": [
+        1600,
+        900
+      ],
+      "bytes": 634843
+    },
+    {
+      "file": "08_v6_arch_haunch.png",
+      "size": [
+        1600,
+        900
+      ],
+      "bytes": 775847
+    },
+    {
+      "file": "09_follow_showcase.png",
+      "size": [
+        1600,
+        900
+      ],
+      "bytes": 740429
+    },
+    {
+      "file": "10_overview_night.png",
+      "size": [
+        1600,
+        900
+      ],
+      "bytes": 858518
+    },
+    {
+      "file": "11_v4_night.png",
+      "size": [
+        1600,
+        900
+      ],
+      "bytes": 1000100
+    },
+    {
+      "file": "12_dusk_v3.png",
+      "size": [
+        1600,
+        900
+      ],
+      "bytes": 775580
+    },
+    {
+      "file": "13_xray_overview.png",
+      "size": [
+        1600,
+        900
+      ],
+      "bytes": 752140
+    },
+    {
+      "file": "14_xray_section_AA.png",
+      "size": [
+        1600,
+        900
+      ],
+      "bytes": 433718
+    },
+    {
+      "file": "15_section_BB.png",
+      "size": [
+        1600,
+        900
+      ],
+      "bytes": 412012
+    },
+    {
+      "file": "16_layers_off.png",
+      "size": [
+        1600,
+        900
+      ],
+      "bytes": 652726
+    },
+    {
+      "file": "17_hud_click_flow.png",
+      "size": [
+        1600,
+        900
+      ],
+      "bytes": 767975
+    }
+  ],
+  "url": "http://127.0.0.1:4173/",
+  "browser": {
+    "name": "msedge",
+    "version": "159.0.4402.55",
+    "gpu": true
+  },
+  "elapsed_s": 42.3,
+  "failed_checks": [],
+  "ok": true
+}

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>流觞曲水 V2·R12 · 三维交互动画</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1116; }
+      #viewport { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+      #boot-error { display: none; position: fixed; left: 16px; bottom: 16px; color: #fca5a5;
+        font: 13px/1.4 system-ui, "Microsoft YaHei", sans-serif; z-index: 99; }
+    </style>
+  </head>
+  <body>
+    <canvas id="viewport"></canvas>
+    <div id="hud-root"></div>
+    <div id="boot-error"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+__pycache__/
+_dwg_cache/
+.pytest_cache/
+gh_bootstrap_error.txt
+_iter/
+_ppt_iter/
+_out/
+*.pptx
+*.bak_before_showcase_removal
+*.pyc
+*.map

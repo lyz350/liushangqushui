@@ -1,0 +1,766 @@
+{
+  "track": {
+    "samples": 4680,
+    "seconds": 1169.967,
+    "max_dt_s": 0.25,
+    "assembly_parts": [
+      "Case",
+      "WallCarriage",
+      "LBracket_Arm_36x60",
+      "LBracket_Post_36x80"
+    ],
+    "bracket_drop_m": 0.72,
+    "adjacent_m": 0.11,
+    "pair_min_m": 0.11,
+    "case_adjacent_m": 0.686,
+    "case_pair_min_m": 0.67,
+    "pair_min_by_parts_m": {
+      "Case vs Case": 0.67,
+      "Case vs LBracket_Arm_36x60": 0.11,
+      "Case vs LBracket_Post_36x80": 0.17,
+      "Case vs WallCarriage": 1.68107,
+      "LBracket_Arm_36x60 vs LBracket_Arm_36x60": 0.99,
+      "LBracket_Arm_36x60 vs LBracket_Post_36x80": 0.43,
+      "LBracket_Arm_36x60 vs WallCarriage": 0.94,
+      "LBracket_Post_36x80 vs LBracket_Post_36x80": 0.49,
+      "LBracket_Post_36x80 vs WallCarriage": 1.89842,
+      "WallCarriage vs WallCarriage": 0.89
+    },
+    "continuous_pair_lower_bound_m": 0.1,
+    "continuous_static_lower_bound_m": 0.025,
+    "static_m": {
+      "Cascade_Bed_3": 0.5,
+      "Cascade_Water_Nappe_3": 0.05528,
+      "Cascade_Weir_Body_3": 0.3,
+      "Cascade_Weir_Seat_3": 0.46,
+      "Cascade_Weir_StainlessLip_3": 0.3424,
+      "DN250": 0.357,
+      "MainShowcase_Plinth_Basalt": 0.50596,
+      "MainShowcase_Plinth_Dais": 0.65391,
+      "Pool_Bottom_Shallow_-1.50m": 0.15,
+      "Pool_North_Rail_Trench_-2.76m": 0.11,
+      "ServiceDeck": 0.3,
+      "ToothPlate_3_Axle": 0.3965,
+      "ToothPlate_3_Blade": 0.405,
+      "ToothPlate_3_Finger_05": 0.57276,
+      "ToothPlate_3_Finger_06": 0.507,
+      "ToothPlate_3_Finger_07": 0.45393,
+      "ToothPlate_3_Finger_08": 0.41839,
+      "ToothPlate_3_Finger_09": 0.40503,
+      "ToothPlate_3_Finger_10": 0.405,
+      "ToothPlate_3_Finger_11": 0.405,
+      "ToothPlate_3_Finger_12": 0.405,
+      "ToothPlate_3_Finger_13": 0.405,
+      "ToothPlate_3_Finger_14": 0.40503,
+      "ToothPlate_3_Finger_15": 0.41839,
+      "ToothPlate_3_Finger_16": 0.45393,
+      "ToothPlate_3_Finger_17": 0.507,
+      "ToothPlate_3_Finger_18": 0.57276,
+      "Trench_Liner_EastWall": 0.34,
+      "Trench_Liner_NorthWall": 0.03,
+      "Trench_Liner_SouthStep": 0.11,
+      "Trench_Liner_WestWall": 0.34,
+      "Zone_colonnade": 0.07
+    },
+    "static_by_part_m": {
+      "Case": 0.05528,
+      "LBracket_Arm_36x60": 0.357,
+      "WallCarriage": 0.03
+    },
+    "dn250_static_m": {
+      "GuideRail_Lower_BotFlange": 1.34953,
+      "GuideRail_Lower_TopFlange": 1.34953,
+      "GuideRail_Lower_Web": 1.40804,
+      "GuideRail_Upper_BotFlange": 1.34953,
+      "GuideRail_Upper_TopFlange": 1.34953,
+      "GuideRail_Upper_Web": 1.40804,
+      "Sprocket_Turnaround_Housing_East": 19.76119,
+      "Sprocket_Turnaround_Housing_West": 0.97809,
+      "Sprocket_Wheel_East": 19.40917,
+      "Sprocket_Wheel_West": 1.08235,
+      "Trench_Liner_EastWall": 20.0072,
+      "Trench_Liner_NorthWall": 1.035,
+      "Trench_Liner_SouthStep": 0.19083,
+      "Trench_Liner_WestWall": 0.235
+    },
+    "dn250_crown_below_trench_slab_m": 0.05135,
+    "hardware_top_z": {
+      "GuideRail": -1.46,
+      "Sprocket": -1.44,
+      "WallCarriage": -1.44,
+      "LBracket_Arm_36x60": -1.49,
+      "LBracket_Post_36x80": -0.93
+    },
+    "hardware_bottom_z": {
+      "WallCarriage": -2.65,
+      "LBracket_Arm_36x60": -2.6,
+      "LBracket_Post_36x80": -2.54
+    },
+    "water_z": -1.35,
+    "sweep_box_m": [
+      0.38,
+      8.43,
+      -2.04,
+      24.22,
+      8.87,
+      -0.61
+    ],
+    "assembly_sweep_box_m": [
+      0.38,
+      8.43,
+      -2.65,
+      24.22,
+      10.63,
+      -0.61
+    ]
+  },
+  "zun": {
+    "no_main_showcase": {
+      "stand": 0.14,
+      "seat": 0.114,
+      "child": 0.114
+    },
+    "candidates": [
+      {
+        "tag": "column_bay",
+        "x": 11.7,
+        "base_south_edge_m": 0.35,
+        "case_south_edge_m": 0.55,
+        "base_to_trench_m": 0.33,
+        "base_to_moving_envelope_m": 0.48,
+        "case_to_moving_envelope_m": 0.68,
+        "base_west_end_x": 10.4,
+        "base_east_end_x": 13.0,
+        "base_bottom_z": -1.5,
+        "top_z": -0.66,
+        "dais_above_water_m": 0.1,
+        "cascade_clear": true,
+        "bridge": {
+          "stand": 0.14,
+          "seat": 0.114,
+          "child": 0.114
+        },
+        "bridge_min_delta": 0.0,
+        "bridge_groups": 63,
+        "bridge_no_loss": true,
+        "road": {
+          "rays_clear_pct": 100.0,
+          "eye": [
+            11.7,
+            0.0,
+            1.6
+          ],
+          "plan_distance_m": 7.45,
+          "distance_m": 7.874,
+          "angle_deg": 18.9
+        },
+        "tier1": {
+          "rays_clear_pct": 66.7,
+          "eye": [
+            11.7,
+            5.75,
+            0.6
+          ],
+          "plan_distance_m": 1.7,
+          "distance_m": 2.301,
+          "angle_deg": 42.4
+        },
+        "upper_run_occluded_span_m": {
+          "road_all": 0.0,
+          "road_opaque": 0.0,
+          "tier1_stand_opaque": 0.0,
+          "tier1_seat_opaque": 0.0
+        }
+      },
+      {
+        "tag": "pool_axis",
+        "x": 12.3,
+        "base_south_edge_m": 0.35,
+        "case_south_edge_m": 0.55,
+        "base_to_trench_m": 0.33,
+        "base_to_moving_envelope_m": 0.48,
+        "case_to_moving_envelope_m": 0.68,
+        "base_west_end_x": 11.0,
+        "base_east_end_x": 13.6,
+        "base_bottom_z": -1.5,
+        "top_z": -0.66,
+        "dais_above_water_m": 0.1,
+        "cascade_clear": true,
+        "bridge": {
+          "stand": 0.14,
+          "seat": 0.114,
+          "child": 0.114
+        },
+        "bridge_min_delta": 0.0,
+        "bridge_groups": 63,
+        "bridge_no_loss": true,
+        "road": {
+          "rays_clear_pct": 100.0,
+          "eye": [
+            12.3,
+            0.0,
+            1.6
+          ],
+          "plan_distance_m": 7.45,
+          "distance_m": 7.874,
+          "angle_deg": 18.9
+        },
+        "tier1": {
+          "rays_clear_pct": 66.7,
+          "eye": [
+            12.3,
+            5.75,
+            0.6
+          ],
+          "plan_distance_m": 1.7,
+          "distance_m": 2.301,
+          "angle_deg": 42.4
+        },
+        "upper_run_occluded_span_m": {
+          "road_all": 0.0,
+          "road_opaque": 0.0,
+          "tier1_stand_opaque": 0.0,
+          "tier1_seat_opaque": 0.0
+        }
+      }
+    ]
+  },
+  "operation": [
+    {
+      "gear": 1,
+      "flow_m3h": 130,
+      "water_dba": 55.995,
+      "total_head_m": 1.849,
+      "frequency_hz": 38.37,
+      "shaft_kw": 0.9356,
+      "electric_kw": 1.0396,
+      "shutoff_m": 2.356,
+      "clean_ok": true,
+      "dirty_m": 2.128,
+      "dirty_hz": 40.58,
+      "dirty_shaft_kw": 1.0767,
+      "dirty_ok": true,
+      "sheet_mm": 19.01,
+      "assumed_continuous": true,
+      "head_mm": 46.0,
+      "channel_time_s": 223.51,
+      "visible_length_m": 68.55,
+      "visible_ratio_pct": 83.07,
+      "geometry_check": {
+        "plan_axis_m": 65.502,
+        "plan_visible_pct": 82.424,
+        "channel_m2": 55.29,
+        "basins_m2": 15.76,
+        "lip_films_m2": 1.6,
+        "channel_m3_range": [
+          7.269,
+          7.837
+        ],
+        "basins_with_films_m3": 2.146,
+        "channel_s_range": [
+          201.29,
+          217.02
+        ],
+        "drainback_upper_m3": 4.595
+      },
+      "nappes": [
+        {
+          "lip_x": 30.000000000000004,
+          "lip_top_z": -0.043501797658001454,
+          "tail_z": -0.51853,
+          "speed_mps": 0.9498823313587041,
+          "thickness_m": 0.01900820234199854,
+          "throw_m": 0.2956037919614569,
+          "foot_x": 29.704396208038546
+        },
+        {
+          "lip_x": 27.200000000000003,
+          "lip_top_z": -0.5435017976580014,
+          "tail_z": -1.01853,
+          "speed_mps": 0.9498823313587041,
+          "thickness_m": 0.01900820234199854,
+          "throw_m": 0.29560379196145686,
+          "foot_x": 26.904396208038545
+        },
+        {
+          "lip_x": 24.560000000000002,
+          "lip_top_z": -1.0435017976580014,
+          "tail_z": -1.35,
+          "speed_mps": 0.9498823313587041,
+          "thickness_m": 0.01900820234199854,
+          "throw_m": 0.23744567828837743,
+          "foot_x": 24.322554321711625
+        }
+      ],
+      "visible_min": 10.78,
+      "cycle_min": 11.1,
+      "projection_m": 0.82,
+      "count": 7,
+      "min_width_m": 1.18,
+      "stone_area_m2": 8.61,
+      "extra_m": 0.93151,
+      "approach_m": 4.95,
+      "weir_crest_z": -0.06451,
+      "weir_level_z": -0.01853,
+      "flow_depth_m": 0.13147,
+      "throat_velocity_mps": 0.2328,
+      "channel_velocity_mps": 0.1373,
+      "froude": 0.205,
+      "bend_loss_m": 0.00251,
+      "transition_loss_m": 0.0042,
+      "friction_m": 0.003562,
+      "head_rise_m": 0.010273,
+      "head_z": -0.008253,
+      "curb_freeboard_m": 0.058253,
+      "edge_clearance_m": {
+        "south_out": 0.058253,
+        "south_in": 0.058253,
+        "east_out": 0.058253,
+        "east_in": 0.058253,
+        "west_return": 0.058253,
+        "east_shelf": 0.058253,
+        "basin_cheeks": 0.128253
+      },
+      "bare_paving_behind_return_m": 0.008253,
+      "no_spill": true,
+      "south_time_s": 165.257,
+      "east_time_s": 58.253
+    },
+    {
+      "gear": 2,
+      "flow_m3h": 173,
+      "water_dba": 57.236,
+      "total_head_m": 2.152,
+      "frequency_hz": 43.66,
+      "shaft_kw": 1.4491,
+      "electric_kw": 1.6101,
+      "shutoff_m": 3.05,
+      "clean_ok": true,
+      "dirty_m": 2.646,
+      "dirty_hz": 47.06,
+      "dirty_shaft_kw": 1.7818,
+      "dirty_ok": true,
+      "sheet_mm": 23.01,
+      "assumed_continuous": true,
+      "head_mm": 55.6,
+      "channel_time_s": 180.28,
+      "visible_length_m": 68.55,
+      "visible_ratio_pct": 83.07,
+      "geometry_check": {
+        "plan_axis_m": 65.502,
+        "plan_visible_pct": 82.424,
+        "channel_m2": 55.29,
+        "basins_m2": 15.76,
+        "lip_films_m2": 1.6,
+        "channel_m3_range": [
+          7.803,
+          8.653
+        ],
+        "basins_with_films_m3": 2.313,
+        "channel_s_range": [
+          162.38,
+          180.06
+        ],
+        "drainback_upper_m3": 5.577
+      },
+      "nappes": [
+        {
+          "lip_x": 30.000000000000004,
+          "lip_top_z": -0.039512733732847374,
+          "tail_z": -0.50887,
+          "speed_mps": 1.0448101743335054,
+          "thickness_m": 0.022997266267152625,
+          "throw_m": 0.3231987408167029,
+          "foot_x": 29.6768012591833
+        },
+        {
+          "lip_x": 27.200000000000003,
+          "lip_top_z": -0.5395127337328474,
+          "tail_z": -1.00887,
+          "speed_mps": 1.0448101743335054,
+          "thickness_m": 0.022997266267152625,
+          "throw_m": 0.32319874081670286,
+          "foot_x": 26.8768012591833
+        },
+        {
+          "lip_x": 24.560000000000002,
+          "lip_top_z": -1.0395127337328474,
+          "tail_z": -1.35,
+          "speed_mps": 1.0448101743335054,
+          "thickness_m": 0.022997266267152625,
+          "throw_m": 0.2628692487734226,
+          "foot_x": 24.29713075122658
+        }
+      ],
+      "visible_min": 8.35,
+      "cycle_min": 8.59,
+      "projection_m": 0.82,
+      "count": 7,
+      "min_width_m": 1.18,
+      "stone_area_m2": 8.61,
+      "extra_m": 0.93151,
+      "approach_m": 4.95,
+      "weir_crest_z": -0.06451,
+      "weir_level_z": -0.00887,
+      "flow_depth_m": 0.14113,
+      "throat_velocity_mps": 0.2886,
+      "channel_velocity_mps": 0.1703,
+      "froude": 0.245,
+      "bend_loss_m": 0.003858,
+      "transition_loss_m": 0.006456,
+      "friction_m": 0.005053,
+      "head_rise_m": 0.015366,
+      "head_z": 0.006492,
+      "curb_freeboard_m": 0.043508,
+      "edge_clearance_m": {
+        "south_out": 0.043508,
+        "south_in": 0.043508,
+        "east_out": 0.043508,
+        "east_in": 0.043508,
+        "west_return": 0.043508,
+        "east_shelf": 0.043508,
+        "basin_cheeks": 0.113508
+      },
+      "bare_paving_behind_return_m": -0.006492,
+      "no_spill": true,
+      "south_time_s": 133.298,
+      "east_time_s": 46.987
+    },
+    {
+      "gear": 3,
+      "flow_m3h": 216,
+      "water_dba": 58.2,
+      "total_head_m": 2.536,
+      "frequency_hz": 49.6,
+      "shaft_kw": 2.1321,
+      "electric_kw": 2.369,
+      "shutoff_m": 3.936,
+      "clean_ok": true,
+      "dirty_m": 3.306,
+      "dirty_hz": 54.23,
+      "dirty_shaft_kw": 2.7796,
+      "dirty_ok": false,
+      "sheet_mm": 26.67,
+      "assumed_continuous": true,
+      "head_mm": 64.5,
+      "channel_time_s": 153.47,
+      "visible_length_m": 68.55,
+      "visible_ratio_pct": 83.07,
+      "geometry_check": {
+        "plan_axis_m": 65.502,
+        "plan_visible_pct": 82.424,
+        "channel_m2": 55.29,
+        "basins_m2": 15.76,
+        "lip_films_m2": 1.6,
+        "channel_m3_range": [
+          8.293,
+          9.44
+        ],
+        "basins_with_films_m3": 2.467,
+        "channel_s_range": [
+          138.22,
+          157.34
+        ],
+        "drainback_upper_m3": 6.519
+      },
+      "nappes": [
+        {
+          "lip_x": 30.000000000000004,
+          "lip_top_z": -0.0358446076042134,
+          "tail_z": -0.5,
+          "speed_mps": 1.1250537608717248,
+          "thickness_m": 0.026665392395786594,
+          "throw_m": 0.34608714645844324,
+          "foot_x": 29.65391285354156
+        },
+        {
+          "lip_x": 27.200000000000003,
+          "lip_top_z": -0.5358446076042134,
+          "tail_z": -1.0,
+          "speed_mps": 1.1250537608717248,
+          "thickness_m": 0.026665392395786594,
+          "throw_m": 0.34608714645844324,
+          "foot_x": 26.85391285354156
+        },
+        {
+          "lip_x": 24.560000000000002,
+          "lip_top_z": -1.0358446076042134,
+          "tail_z": -1.35,
+          "speed_mps": 1.1250537608717248,
+          "thickness_m": 0.026665392395786594,
+          "throw_m": 0.2847252803536153,
+          "foot_x": 24.275274719646387
+        }
+      ],
+      "visible_min": 6.88,
+      "cycle_min": 7.07,
+      "projection_m": 0.82,
+      "count": 7,
+      "min_width_m": 1.18,
+      "stone_area_m2": 8.61,
+      "extra_m": 0.93151,
+      "approach_m": 4.95,
+      "weir_crest_z": -0.06451,
+      "weir_level_z": 0.0,
+      "flow_depth_m": 0.15,
+      "throat_velocity_mps": 0.339,
+      "channel_velocity_mps": 0.2,
+      "froude": 0.279,
+      "bend_loss_m": 0.005323,
+      "transition_loss_m": 0.008909,
+      "friction_m": 0.006511,
+      "head_rise_m": 0.020742,
+      "head_z": 0.020742,
+      "curb_freeboard_m": 0.029258,
+      "edge_clearance_m": {
+        "south_out": 0.029258,
+        "south_in": 0.029258,
+        "east_out": 0.029258,
+        "east_in": 0.029258,
+        "west_return": 0.029258,
+        "east_shelf": 0.029258,
+        "basin_cheeks": 0.099258
+      },
+      "bare_paving_behind_return_m": -0.020742,
+      "no_spill": true,
+      "south_time_s": 113.475,
+      "east_time_s": 40.0
+    }
+  ],
+  "day": {
+    "minutes": [
+      780,
+      361,
+      299
+    ],
+    "switches": 20,
+    "plate_minutes": 210,
+    "plate_cycles": 9,
+    "in_band_pct": {
+      "reading": 0.0,
+      "tier2": 0.0,
+      "bridge": 33.33,
+      "tier1": 63.19
+    },
+    "fixed_in_band_pct": {
+      "reading": 0.0,
+      "tier2": 0.0,
+      "bridge": 4.24,
+      "tier1": 31.25
+    },
+    "kwh": 35.01,
+    "fixed_kwh": 56.86,
+    "saving_pct": 38.43,
+    "events": [
+      [
+        "00:00",
+        1,
+        false
+      ],
+      [
+        "07:00",
+        2,
+        false
+      ],
+      [
+        "07:30",
+        3,
+        true
+      ],
+      [
+        "08:00",
+        3,
+        false
+      ],
+      [
+        "08:10",
+        2,
+        false
+      ],
+      [
+        "08:45",
+        3,
+        true
+      ],
+      [
+        "08:55",
+        3,
+        false
+      ],
+      [
+        "08:58",
+        2,
+        false
+      ],
+      [
+        "09:40",
+        3,
+        true
+      ],
+      [
+        "10:00",
+        2,
+        false
+      ],
+      [
+        "10:45",
+        3,
+        true
+      ],
+      [
+        "10:55",
+        3,
+        false
+      ],
+      [
+        "11:08",
+        2,
+        false
+      ],
+      [
+        "11:40",
+        3,
+        true
+      ],
+      [
+        "12:30",
+        3,
+        false
+      ],
+      [
+        "13:17",
+        2,
+        false
+      ],
+      [
+        "13:45",
+        3,
+        true
+      ],
+      [
+        "13:55",
+        3,
+        false
+      ],
+      [
+        "13:58",
+        2,
+        false
+      ],
+      [
+        "14:40",
+        3,
+        true
+      ],
+      [
+        "15:00",
+        2,
+        false
+      ],
+      [
+        "15:45",
+        3,
+        true
+      ],
+      [
+        "15:55",
+        3,
+        false
+      ],
+      [
+        "16:08",
+        2,
+        false
+      ],
+      [
+        "16:40",
+        3,
+        true
+      ],
+      [
+        "17:30",
+        2,
+        false
+      ],
+      [
+        "18:00",
+        1,
+        false
+      ]
+    ]
+  },
+  "listening": {
+    "reference": [
+      26.0,
+      7.0,
+      0.5
+    ],
+    "jet_sources": [
+      [
+        29.755279431857737,
+        8.55,
+        -0.2679223038021067
+      ],
+      [
+        26.955279431857736,
+        8.55,
+        -0.7679223038021067
+      ],
+      [
+        24.35866882348672,
+        8.55,
+        -1.1929223038021068
+      ]
+    ],
+    "distance_m": [
+      4.135,
+      2.219,
+      2.822
+    ],
+    "default": {
+      "noise_dba": 59.0,
+      "target_dba": [
+        56.0,
+        59.0
+      ],
+      "gear": 2,
+      "flow_m3h": 173,
+      "teeth": false,
+      "water_dba": 57.236,
+      "listeners": {
+        "reading": {
+          "noise_dba": 60.727,
+          "water_dba": 43.29,
+          "difference_db": -17.437,
+          "margin_db": -14.437,
+          "upper_margin_db": 17.437,
+          "in_band": false
+        },
+        "tier2": {
+          "noise_dba": 61.24,
+          "water_dba": 46.043,
+          "difference_db": -15.196,
+          "margin_db": -12.196,
+          "upper_margin_db": 15.196,
+          "in_band": false
+        },
+        "bridge": {
+          "noise_dba": 59.088,
+          "water_dba": 52.604,
+          "difference_db": -6.483,
+          "margin_db": -3.483,
+          "upper_margin_db": 6.483,
+          "in_band": false
+        },
+        "tier1": {
+          "noise_dba": 59.0,
+          "water_dba": 57.236,
+          "difference_db": -1.764,
+          "margin_db": 1.236,
+          "upper_margin_db": 1.764,
+          "in_band": true
+        }
+      }
+    }
+  }
+}

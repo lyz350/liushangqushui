@@ -1,0 +1,22 @@
+{
+  "name": "liushang-qushui-v2r8-threejs",
+  "private": true,
+  "version": "0.1.0",
+  "description": "流觞曲水 V2·R12 Three.js 三维交互动画（TK-7Q4M-R12）",
+  "type": "module",
+  "scripts": {
+    "export": "python scripts/export_scene.py",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "node --experimental-strip-types --no-warnings scripts/test_kinematics.ts"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.2"
+  }
+}
