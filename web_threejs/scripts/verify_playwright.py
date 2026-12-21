@@ -309,11 +309,35 @@ def step_hud():
              "section": {"mode": "none", "value": 12.3, "flip": False}, "autoTour": False})
     fly("overview")
     advance(0)
-    # 1. speed-40
-    if not click("speed-40"):
-        app_set({"speed": 40})
+    # 1. HUD sliders (teammate R13 HUD: discrete speed buttons -> speed-slider 1x..40x; noise-slider 40..75 dB
+    #    -> physK 0.85..1.15 scales sim speed, pump flow / pool velocity text and the water shader uSpeed).
+    def set_range(testid, value):
+        loc = p.locator(f'[data-testid="{testid}"]')
+        if loc.count() == 0:
+            warn(f"missing testid: {testid}")
+            return False
+        loc.first.evaluate("(e, v) => { e.value = String(v); e.dispatchEvent(new Event('input', {bubbles: true})); }", value)
+        return True
+
+    def text_of(testid_or_css):
+        loc = p.locator(testid_or_css)
+        return loc.first.inner_text() if loc.count() else ""
+
+    def water_speeds():
+        return js("""() => { const out = []; window.__app.app.scene.traverse(o => {
+            const u = o.material && o.material.uniforms; if (u && u.uSpeed) out.push(u.uSpeed.value); }); return out; }""")
+
+    def phys_k(db):   # same formula as hud.ts applyNoise
+        return round((0.85 + (db - 40) / 35 * 0.30) * 100) / 100
+
+    has_speed = set_range("speed-slider", 40)
+    has_noise = set_range("noise-slider", 65)
+    check("speed-slider and noise-slider present", has_speed and has_noise)
     st = state()
-    check("speed state == 40", st["speed"] == 40, st["speed"])
+    k65 = phys_k(65)
+    check("speed-slider 40x @ 65 dB -> speed == 40 * physK", abs(st["speed"] - 40 * k65) < 1e-6, f'{st["speed"]} (physK {k65})')
+    R["metrics"]["speed_slider_40_label"] = text_of(".play-speed + .play-time")
+    check("speed label shows x40", "40" in R["metrics"]["speed_slider_40_label"], R["metrics"]["speed_slider_40_label"])
     t0, w0 = tele()["simTime"], time.time()
     p.wait_for_timeout(1500)
     t1, w1 = tele()["simTime"], time.time()
@@ -327,7 +351,30 @@ def step_hud():
     else:
         warn("missing testid: tele-time")
     # real-time frames under SwiftShader may be slow (dt clamped to 0.1 s), so only require >= 15x
-    check("sim advances >= 15x real time at speed-40", ratio >= 15, f"{ratio:.1f}x")
+    check("sim advances >= 15x real time at speed-slider 40", ratio >= 15, f"{ratio:.1f}x")
+    # noise sweep: low / high end of the slider at the same demo speed
+    w65 = water_speeds()
+    rows = {}
+    for db in (40, 75):
+        set_range("noise-slider", db)
+        k = phys_k(db)
+        rows[db] = {"speed": state()["speed"], "k": k, "info": text_of(".play-noise-info"),
+                    "label": text_of(".play-row:has(.play-noise) .play-time"),
+                    "water": water_speeds()}
+    R["metrics"]["noise_sweep"] = {str(db): {kk: vv for kk, vv in r.items() if kk != "water"} for db, r in rows.items()}
+    check("noise 40 dB -> physK 0.85, speed = 40 * 0.85", abs(rows[40]["speed"] - 40 * .85) < 1e-6, rows[40]["speed"])
+    check("noise 75 dB -> physK 1.15, speed = 40 * 1.15", abs(rows[75]["speed"] - 40 * 1.15) < 1e-6, rows[75]["speed"])
+    check("noise info text follows physK (pump 184 / 248 m3/h, x0.85 / x1.15)",
+          "184" in rows[40]["info"] and "×0.85" in rows[40]["info"] and "248" in rows[75]["info"] and "×1.15" in rows[75]["info"],
+          f'{rows[40]["info"]} | {rows[75]["info"]}')
+    check("noise label shows dB", "40 dB" in rows[40]["label"] and "75 dB" in rows[75]["label"],
+          f'{rows[40]["label"]} | {rows[75]["label"]}')
+    ok_w = bool(w65) and len(w65) == len(rows[40]["water"]) == len(rows[75]["water"]) and all(
+        abs(a * .85 / k65 - b) < 1e-6 and abs(a * 1.15 / k65 - c) < 1e-6
+        for a, b, c in zip(w65, rows[40]["water"], rows[75]["water"]))
+    check("setFlowFactor scales every water uSpeed with physK", ok_w, f"{len(w65)} water materials")
+    # restore defaults (65 dB) but keep the 40x demo speed for the rest of the flow
+    set_range("noise-slider", 65)
     # 2. night
     if not click("tod-night"):
         app_set({"timeOfDay": "night"})

@@ -97,10 +97,6 @@ def _site(ax, p, g, flip=True, lw=0.8):
     for rock in rocks:
         poly(rock, fc="#978873", ec="#61594a", lw=.45)
     ax.plot(*zip(*(T(x, y) for x, y in axis)), color="#1f5f7a", lw=1.25)
-    from liushang_core import MAIN_SHOWCASE as MS   # R12 主展柜台基（一柱跨）
-    bl, bd = MS["base_l"] / 2, MS["base_d"] / 2
-    poly([(p.zun_x-bl, p.zun_y-bd), (p.zun_x+bl, p.zun_y-bd), (p.zun_x+bl, p.zun_y+bd), (p.zun_x-bl, p.zun_y+bd)],
-         fc="#3b4249", ec=INK, lw=.55)
     path = [axis[-1], (31.6, 7.2), (31.6, 8.55), (24.0, 8.55), (12.0, 8.55)]
     for a, c in zip(path, path[1:]):
         ax.add_patch(FancyArrowPatch(T(*a), T(*c), arrowstyle="-|>", mutation_scale=9, color="#1f5f7a", lw=1.2))
@@ -137,7 +133,7 @@ def guide_face(path):
     ax.axis("off")
     ax.text(*T(33.2, 0.2), "南", fontsize=10, color=INK, ha="center")
     rows = [("①→⑤", "水绕七矶向东，折北过石桥，经三道跌水汇入主池"),
-            ("觞", "5 小柜展缩图，10 中柜展单体，4 大柜展群体，柱跨主展柜展主件"),
+            ("觞", "5 小柜展缩图，10 中柜展单体，4 大柜展群体，19 柜环流贴水西漂"),
             ("读", "远看此板 · 站读主题板（池东端）· 低头细读竹简阅读台（南臂）"),
             ("无障碍", "西侧升降平台三站：0.00 / −0.50 / −1.00")]
     y = 0.425

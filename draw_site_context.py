@@ -72,7 +72,6 @@ def main():
         ax.add_patch(Polygon(z.vertices_xy, closed=True, fc=colors[z.key], ec="#0f172a", lw=0.6, alpha=0.9))
     import r10_graphics as graphics
     graphics.banks(ax, p, lw=.9)
-    graphics.zun_plan(ax, p, label=False)
     ax.add_patch(Rectangle((0, 0), p.site_length_x, p.site_depth_y, fill=False, ec="#dc2626", lw=2.2))
     ax.text(p.site_length_x + 1.5, -2.5, "设计范围 %.1f × %.1f m = %.2f m²\n原点 = DWG (3059395, 1467738) mm"
             % (p.site_length_x, p.site_depth_y, p.site_length_x * p.site_depth_y), color="#dc2626", fontsize=10)

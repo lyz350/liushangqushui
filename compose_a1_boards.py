@@ -445,7 +445,7 @@ def board_two(rows, rec, gh, pdf, png):
     leg = NL.join([
         'L1  观赏 %.1f m²，站立 %d 人' % (led['total_viewing_area_m2'], led['standing_capacity_normal_05']),
         'L2  可见水线 %.1f%%，堰上水头 %.1f mm' % (hyd['visible_ratio_pct'], hyd['weir_nappe_head_mm']),
-        'L3  %d 柜 + 主展柜，周期 %.1f min' % (kin['showcase_count'], kin['cycle_time_min']),
+        'L3  %d 只环流浮展柜，周期 %.1f min' % (kin['showcase_count'], kin['cycle_time_min']),
         'L4  石桥、阅读台、亭、楼梯与升降平台',
         '',
         '额定 216 m³/h，主泵轴功率约 2.13 kW。',
@@ -464,7 +464,7 @@ def board_two(rows, rec, gh, pdf, png):
 
     # ---- R2: 三个剖面
     h = 112
-    secs = [('B2-03', '剖面 A-A    主展柜与曲岸', cad + 'V2_02_剖面AA_1to50.png'),
+    secs = [('B2-03', '剖面 A-A    浮柜与曲岸', cad + 'V2_02_剖面AA_1to50.png'),
             ('B2-04', '剖面 B-B 三道跌水', cad + 'V2_03_剖面BB_1to50.png'),
             ('B2-05', '剖面 C-C 东入口石桥', cad + 'V2_04_剖面CC_1to50.png')]
     asp3 = [img_aspect(s[2]) for s in secs]
@@ -495,7 +495,6 @@ def board_two(rows, rec, gh, pdf, png):
         'S  双面微缩图纸，5 柜，长 0.60 m',
         'M  单体建筑模型，10 柜，长 0.80 m',
         'L  群体或场地模型，4 柜，长 1.04 m',
-        '柱跨主展柜  当期主展品，台基 2.60 × 1.00 m 落第 5、6 柱轴间，柜顶 -0.66。一级看展约 2.30 m，俯角 42°。',
         '轨道柜同深 0.44 m，等中心距 2.463 m。最大柜约 65 kg，悬臂弯矩 1.31 kN·m，待结构复核。',
         '',
         'R10b 石栏    老师建议全长防护，品丞 12 月 14 日定案',
@@ -505,7 +504,7 @@ def board_two(rows, rec, gh, pdf, png):
                    for k in ('stand', 'seat', 'child'))])
     ny = bd.text(nx + 3, y + 13, notes, size=9.25, w=nw - 8)
     for i, (path, cap, prev) in enumerate((
-        ('_out/r10_view1_zun.png', '主展柜 · 一级看展', '_out/r8_view3_tier1_stone_bridge_v6.png'),
+        ('_out/r10_view1_zun.png', '主池中段 · 一级看浮柜', '_out/r8_view3_tier1_stone_bridge_v6.png'),
         ('_out/r10_view2_curved.png', '七矶 · 西望东' + ('' if ready_v4 else ' · 旧图'), '_out/_r8_cmp_lectern_front_stone.png'),
     )):
         ready = os.path.isfile(os.path.join(HERE, path))
@@ -525,7 +524,7 @@ def board_two(rows, rec, gh, pdf, png):
     w1, w2 = ih * a1 + 4, ih * a2 + 4
     mod_img(bd, cx(0), y, w1, h, 'B2-08', '场景一 · 课间 10 分钟 · 东桥北栏遮挡分析', 'v2_scene1_peak_cascade.png', AMBER, '1:50（原图）',
             auto=True)
-    mod_img(bd, cx(0) + w1 + GUT, y, w2, h, 'B2-09', '场景二 · 上课平峰 · 一级台阶看主展与浮觞', 'v2_scene2_offpeak_reading.png', AMBER, '1:50（原图）',
+    mod_img(bd, cx(0) + w1 + GUT, y, w2, h, 'B2-09', '场景二 · 上课平峰 · 一级台阶看浮觞展柜', 'v2_scene2_offpeak_reading.png', AMBER, '1:50（原图）',
             auto=True)
     y += h + GUT
 
@@ -581,7 +580,7 @@ def board_two(rows, rec, gh, pdf, png):
                                                                 cm['ledger_unchanged']['score'],
                                                                 c1['D']['cascade_cover_m2']),
                 size=8.6, color=MUTED, w=tw_)
-    bd.footer('R12   /   设计标高与人流待实测    ·    8 张构造节点另附 PDF    ·    用地归类与防攀构造待报审核定，拱脚承推、机械移载与水力待专业复核')
+    bd.footer('R13   /   设计标高与人流待实测    ·    7 张构造节点另附 PDF（07 已撤）    ·    用地归类与防攀构造待报审核定，拱脚承推、机械移载与水力待专业复核')
     bd.save(pdf, png)
 
 

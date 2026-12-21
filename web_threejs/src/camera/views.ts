@@ -62,10 +62,11 @@ export const VIEW_PRESETS: ViewPreset[] = [
     source: "R8_6_Tier2_BridgeSide",
   },
   {
-    // id / source 沿用 "zun" / R10_1_Zun 以兼容既有接口；内容为 R12 主展柜，不再是三足樽。
+    // id "zun" / source R10_1_Zun 只为兼容既有接口（HUD 按钮、detailed_3d_model 命名视图、test_kinematics）。
+    // R13 起已删去独立主展柜（也不是三足樽）：此机位看主池中段水面与环流浮展队列。
     id: "zun",
-    label: "V7 柱跨主展柜",
-    caption: "玄武岩台基长一个柱跨（x 10.40–13.00），出水 0.10 m 青石台座上立暗钢细框超白柜，柜顶 −0.66；身后浮柜队列贴水西漂。",
+    label: "V7 主池中段浮展",
+    caption: "一级台阶沿柱跨中线 x 11.70 望北：主池中段水面开阔，19 只环流浮展柜在中景贴水西漂，身后第 5、6 根柱居中。",
     source: "R10_1_Zun",
   },
   {

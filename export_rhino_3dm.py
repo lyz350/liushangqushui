@@ -226,14 +226,7 @@ def export_liushang_3dm(
             attr_arm,
         )
 
-    # R12 主展柜（MainShowcase_*；zun_parts 为兼容旧入口名，已不是三足樽）
-    from pavilion_detail import part_mesh
-    from zun_display import zun_parts
-    for part in zun_parts(params):
-        attr = rhino3dm.ObjectAttributes()
-        attr.Name = part.name
-        attr.LayerIndex = layers["L3_Showcases_Upper"]
-        model.Objects.AddMesh(part_mesh(part, rhino3dm), attr)
+    # R13：已删去独立主展柜（R12 MainShowcase_*），L3 只有 19 只环流浮展柜。
 
     # L4: 诗牌、西南亭簇、东西向东入口石桥及其西端 6 级踏步
     layer_lookup = {

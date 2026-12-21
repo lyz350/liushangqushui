@@ -26,7 +26,7 @@ from r10_graphics import south_lectern_cut
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(_HERE, "cad")
-from liushang_core import SECTION_AA_X  # 池心 x 12.30，与 liushang_simulation.py 的 A-A 同站（R12 起不随主展柜心）
+from liushang_core import SECTION_AA_X  # 池心 x 12.30，与 liushang_simulation.py 的 A-A 同站
 ZONE_COLORS = {
     "pool": 151, "tier3_channel": 131, "tier2_view": 41, "tier1_view": 51,
     "colonnade": 254, "south_edge": 253, "east_edge": 253, "sw_corner": 211,
@@ -119,10 +119,6 @@ def draw_plan(M: Model) -> Sheet:
         sh.text(pose.grade, m(c.x), m(c.y), 2.1, "A-SHOWCASE")
         sh.msp.add_line((m(c.x), m(c.y + hd)), (m(c.x), m(p.rail_wall_y)), dxfattribs={"layer": "A-RAIL"})
     kin = M.metrics["kinematics"]
-    from zun_display import plan_rects
-    for key, (x0, x1, y0, y1) in plan_rects(p):
-        sh.rect(m(x0), m(y0), m(x1), m(y1), "A-CUT" if key in ("base", "dais") else "A-SHOWCASE")
-    sh.text("主展柜 台基2600x1000(柱跨10.40~13.00) / 柜1800x600", m(13.12), m(p.zun_y), 2.2, "A-SHOWCASE", ML)
     counts = kin["grade_counts"]
     sh.text(f"循环 {kin['showcase_count']}柜  {counts['S']}S / {counts['M']}M / {counts['L']}L"
             f"  悬臂 {p.arm_length_m:.2f}m  中线 y={M.track.showcase_y:.2f}",
@@ -294,12 +290,6 @@ def draw_section_aa(M: Model) -> Sheet:
             sh.text(f"{z:+.3f} 阅读台顶", m(y+.62), m(1.17), 2.5, "A-ELEV")
             break
     # 轨道与展柜（上轨可见、下轨水下）
-    # R12 主展柜（A-A x=12.30 切过台基与柜体东段）
-    from zun_display import section_yz, levels as main_levels
-    for key, loop in section_yz(p):
-        sh.poly([mp(pt) for pt in loop], "A-CUT" if key in ("base", "dais") else "A-SHOWCASE", closed=True)
-    lv = main_levels(p)
-    sh.text("主展柜 柜顶%+.3f / 台座%+.3f" % (lv["top"], lv["dais_top"]), m(p.zun_y - .55), m(-.25), 2.4, "A-SHOWCASE")
     yc, hd, hh = M.track.showcase_y, 0.5 * p.showcase_depth_y, M.track.case_size("L")[2]/2
     tr = M.track
     yw = tr.wall_back_y
@@ -313,20 +303,20 @@ def draw_section_aa(M: Model) -> Sheet:
         sh.elev_tag(m(yc+.09), m(zc + hh), zc + hh, note="L柜顶", flip=zc < p.pool_water_z)
     sh.text(f"316L L型支架 悬臂{p.arm_length_m:.2f}m", m(yc+.92), m(.38), 2.4)
     sh.text(f"下沉{tr.bracket_drop_m:.2f}m  导轨/罩顶{tr.rail_hardware_top_z:+.2f}", m(yc+.92), m(.08), 2.4)
-    # 南侧校道人眼视线（与 evaluate_elements 中 1.60 m 眼高一致）
+    # 南侧校道人眼视线（与 evaluate_elements 中 1.60 m 眼高一致）。R13 起无独立主展柜，望上程浮柜中心。
     eye = 1.60
-    z_ex = lv["exhibit_centre"]
-    sh.msp.add_line((0, m(eye)), (m(p.zun_y), m(z_ex)),
+    z_ex = p.pool_water_z + p.height_up_m
+    sh.msp.add_line((0, m(eye)), (m(yc), m(z_ex)),
                     dxfattribs={"layer": "A-NOTE"})
-    tier1 = math.degrees(math.atan2(.60 - z_ex, p.zun_y - 5.75))
-    sh.text("南路人眼+1.60 / 望主展中心 %.1f°  一级观赏 %.1f°（设计假设）"
-            % (math.degrees(math.atan2(eye - z_ex, p.zun_y)), tier1), m(0.3), m(eye) + sh.h(3.0),
+    tier1 = math.degrees(math.atan2(.60 - z_ex, yc - 5.75))
+    sh.text("南路人眼+1.60 / 望上程浮柜中心 %.1f°  一级观赏 %.1f°（设计假设）"
+            % (math.degrees(math.atan2(eye - z_ex, yc)), tier1), m(0.3), m(eye) + sh.h(3.0),
             2.4, "A-NOTE", ML)
     _section_tags(sh, segs, skip=("pool", "tier3_channel", "south_edge", "bank_rock"))
     sh.elev_tag(660., 0., 0., note="渠面")
     sh.text("石矶 +0.050", 2080., 500., 2.4)
     sh.elev_tag(9270., m(p.pool_water_z), p.pool_water_z, note="池面")
-    sh.elev_tag(6760., m(p.pool_bottom_z), p.pool_bottom_z, flip=True)   # R12：让开主展柜台基（y ≥ 6.95）
+    sh.elev_tag(6760., m(p.pool_bottom_z), p.pool_bottom_z, flip=True)
     sh.text("浅底", 7280., -1780., 2.3)
     sh.elev_tag(9170., m(M.trench_floor_z), M.trench_floor_z, note="槽底", flip=True)
     sh.dim_chain([m(t) for t in ts], m(datum), -m(0.6), horizontal=True)

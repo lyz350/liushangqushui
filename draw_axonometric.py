@@ -295,15 +295,6 @@ def build_L3(L):
     L.poly([(x, y, p.pool_water_z) for x, y in pool.vertices_xy], WATER_COL,
            ec=WATER_COL, lw=0.6, alpha=0.22, bias=-500)
     L.line([(q.x, q.y, q.z) for q in track.get_track_polyline()], '#37474F', lw=2.2, bias=-300)
-    # R12 主展柜（MainShowcase_*；zun_parts 为兼容入口名）
-    from zun_display import zun_parts, levels as main_levels
-    main_col = {'glass': '#b6dfeb', 'inkstone': '#2b3036', 'steel_dark': '#30363e',
-                'granite_bridge': '#b0aaa0', 'bronze_slip': '#8a6a3e', 'led': '#ffd696'}
-    for part in zun_parts(p):
-        for face in part.faces:
-            L.poly([part.vertices[i] for i in face], main_col.get(part.kind, '#ae7644'),
-                   alpha=.30 if part.kind == 'glass' else 1., ec='none', lw=0., bias=510)
-    L.text(p.zun_x, p.zun_y, main_levels(p)['top'], '主展柜', size=9.5, dy=-18, bias=2000)
     for ps in track.get_all_poses(0):
         hw, hd, hh = (v*.5 for v in ps.size)
         c = ps.center
@@ -409,7 +400,7 @@ def main():
                         '站立容量 %d 人' % led['standing_capacity_normal_05']]),
         ('L2  曲水回路', ['可见水线占比 %.1f%%' % hyd['visible_ratio_pct'],
                         '循环周期 %.1f min' % hyd['total_cycle_min']]),
-        ('L3  轨道与展柜', ['三档 %d 柜 (水上 %d) + 主展柜' % (kin['showcase_count'], kin['visible_showcase_count']),
+        ('L3  轨道与展柜', ['三档 %d 柜 (水上 %d)' % (kin['showcase_count'], kin['visible_showcase_count']),
                           '轨道周期 %.1f min' % kin['cycle_time_min']]),
         ('L4  地面要素', [('%s %d %s · 亭簇 %d 座' % (
             '阅读台' if el.get('display_scheme') in ('S1', 'S2') else '展板',

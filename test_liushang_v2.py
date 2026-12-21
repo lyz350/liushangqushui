@@ -245,6 +245,12 @@ def test_rhino_3dm_export(tmp_path):
     model = rhino3dm.File3dm.Read(saved)
     assert len(model.Layers) == 14
     assert len(model.Objects) >= 100
+    # R13: no stand-alone main showcase; the fresh export matches the committed model object for object.
+    names = sorted(o.Attributes.Name or "" for o in model.Objects)
+    assert not any(n.startswith(("MainShowcase_", "Zun_")) for n in names)
+    committed = rhino3dm.File3dm.Read(os.path.join(os.path.dirname(os.path.abspath(__file__)), "liushang_qushui_v2.3dm"))
+    assert len(model.Objects) == len(committed.Objects) == 139
+    assert names == sorted(o.Attributes.Name or "" for o in committed.Objects)
 
 
 def test_ghpython_v2_headless_execution():
@@ -383,6 +389,13 @@ def test_detailed_3d_model_export_and_named_views(tmp_path):
     doc = rhino3dm.File3dm.Read(out_3dm)
     assert len(doc.Objects) >= 600
     assert all(obj.Geometry.IsValid for obj in doc.Objects)
+    # R13: no stand-alone main showcase; 19 floating showcases only; matches the committed detailed model.
+    names = sorted(o.Attributes.Name or "" for o in doc.Objects)
+    assert not any(n.startswith(("MainShowcase_", "Zun_")) for n in names)
+    assert {n.split("_")[1] for n in names if n.startswith("Showcase_") and n.split("_")[1].isdigit()} == {str(i) for i in range(1, 20)}
+    committed = rhino3dm.File3dm.Read(os.path.join(os.path.dirname(os.path.abspath(__file__)), "liushang_qushui_v2_detailed.3dm"))
+    assert len(doc.Objects) == len(committed.Objects) == 1228
+    assert names == sorted(o.Attributes.Name or "" for o in committed.Objects)
     view_names = {v.Name for v in doc.NamedViews}
     assert "Perspective_1_EastBridge_Cascade" in view_names
     assert "Perspective_2_Tier1_FloatingShowcases" in view_names

@@ -7,10 +7,8 @@ from pathlib import Path
 import numpy as np
 
 import clash_check as cc
-import sightlines as sl
 from liushang_core import ShowcaseTrackModel, WaterLoopModel, SiteGeometryBuilder
-from r8_metrics import default_params, bridge_views, _view_summary
-from zun_display import clearances, zun_parts
+from r8_metrics import default_params
 
 
 # 骑轨 / 穿罩槽：滑车包住导轨翼缘、转弯时滑车与水平臂穿过链轮罩南侧开槽，属构造关系，
@@ -160,67 +158,11 @@ def survey_track(p, solids=None, step_sec=.25):
                                                     np.max([v[1] for v in env.values()], 0)], 4))}
 
 
-OPAQUE_SKIP = ("MainShowcase_Glass_",)
-
-
-def survey_zun(p, solids):
-    """R12 主展柜落位校核（函数名 / JSON 键 "zun" 沿用旧名以兼容）。
-
-    候选：柱跨中线 x 11.70（选定）与旧池心 x 12.30（对照）。每个候选测
-      - 平面净距（南池缘、轨槽南缘、浮柜扫掠包络）；
-      - 桥中七组水面目标可见率是否下降（63 组）；
-      - 南路 / 一级眼位看主展品 3×3 点的无遮挡率与俯角；
-      - 南路沿 x 每 25 mm 看上程浮柜中线 (y 8.65, z -0.80) 的被遮挡长度，分“全部构件”与“不计玻璃”；
-      - 一级眼位（站 0.60 / 坐 0.20）看上程浮柜中线的被遮挡长度（不计玻璃）。
-    """
-    from dataclasses import replace
-    from zun_display import levels, PREFIX
-    plain = [s for s in solids if not s.name.startswith(PREFIX)]
-    scene = sl.site_tris(("Showcase_",), solids=plain)
-    plain_views = bridge_views(p, plain)
-    base_views = _view_summary(plain_views)
-    result = {"no_main_showcase": base_views, "candidates": []}
-    tr = ShowcaseTrackModel(p)
-    for tag, x in (("column_bay", p.zun_x), ("pool_axis", tr.x_center)):
-        option = replace(p, zun_x=x)
-        parts = [cc.solid_from_part(part, "site") for part in zun_parts(option)]
-        opaque = [q for q in parts if not q.name.startswith(OPAQUE_SKIP)]
-        all_views = bridge_views(option, plain + parts)
-        vs = _view_summary(all_views)
-        changes = [all_views[pos][key] - value for pos, targets in plain_views.items()
-                   for key, value in targets.items() if not key.endswith("_blocked")]
-        lv = levels(option)
-        zc = lv["exhibit_centre"]
-        target = np.array([(x + dx, p.zun_y, zc + dz) for dx in (-.08, 0., .08) for dz in (-.12, 0., .12)])
-        row = {"tag": tag, "x": x, **clearances(option), "bridge": vs, "bridge_min_delta": min(changes),
-               "bridge_groups": len(changes), "bridge_no_loss": min(changes) >= 0.}
-        # 展品自身不算遮挡（目标点在方尊轴心附近）；玻璃按透明计，暗钢框、台座、内台计入。
-        frame = [q for q in opaque if not q.name.startswith(PREFIX + "Bronze_")]
-        site_scene = np.concatenate([scene, sl.stack(frame)], 0)
-        for where, y, z in (("road", 0., 1.60), ("tier1", 5.75, .60)):
-            eye = (x, y, z)
-            plan = abs(p.zun_y - y)
-            row[where] = {"rays_clear_pct": round(100 * sl.visible_fraction(site_scene, eye, target), 1),
-                          "eye": eye, "plan_distance_m": round(plan, 3),
-                          "distance_m": round(float(np.linalg.norm(target[4] - eye)), 3),
-                          "angle_deg": round(math.degrees(math.atan2(z - zc, plan)), 1)}
-        axes = np.arange(1.5, 23.16, .025)
-        aim = np.array([(a, tr.showcase_y, -.80) for a in axes])
-        for key, eye_y, eye_z, solids_ in (("road_all", 0., 1.60, parts), ("road_opaque", 0., 1.60, opaque),
-                                           ("tier1_stand_opaque", 5.75, .60, opaque),
-                                           ("tier1_seat_opaque", 5.75, .20, opaque)):
-            eye = np.array([(a, eye_y, eye_z) for a in axes])
-            hit = sl.segment_hits(sl.stack(solids_), eye, aim)
-            row.setdefault("upper_run_occluded_span_m", {})[key] = round(float(hit.sum() * .025), 3)
-        result["candidates"].append(row)
-    return result
-
-
 def main():
     from noise_control import daily_simulation, operating_points, steady, weirs, REFERENCE
     p = default_params()
     site = cc.detailed_site_solids(params=p)
-    data = {"track": survey_track(p, site), "zun": survey_zun(p, site),
+    data = {"track": survey_track(p, site),
             "operation": operating_points(p), "day": daily_simulation(p),
             "listening": {"reference": REFERENCE, "jet_sources": weirs(p),
                           "distance_m": [round(math.dist(REFERENCE, s), 3) for s in weirs(p)],

@@ -78,7 +78,6 @@ def base_plan(ax, p, bamboo_sites=None, detail=True):
         poly(ax, z.vertices_xy, fc=ZONE[z.key], ec="#9c9688", lw=0.5)
     graphics.banks(ax, p, z=1.05, lw=2.1, water=WATER)
     graphics.case_plan(ax, p, z=3.)
-    graphics.zun_plan(ax, p, z=3.)
     for x0, x1 in ((30.2, 33.0), (27.4, 30.2), (24.6, 27.4)):
         rect(ax, x0, x1, 7.55, 9.55, fc="#9fcde0", ec="#4a7f96", lw=0.5)
     rect(ax, 24.6, 33.6, 9.65, 10.7, fc="#4f7383", ec="none")
@@ -151,7 +150,7 @@ def masterplan(path):
         "r8_metrics_v6.json is stale: rerun r8_metrics.py"
     bm_ = m["bridge_main"]
     fig = plt.figure(figsize=(22, 15.5), dpi=150)
-    fig.suptitle("流觞曲水 V2  |  R12 总平面     七矶曲岸与柱跨主展柜    /    东桥%s · 全长 %.2f m 石栏    /    观展动线与视线校验"
+    fig.suptitle("流觞曲水 V2  |  R13 总平面     七矶曲岸与环流浮展队列    /    东桥%s · 全长 %.2f m 石栏    /    观展动线与视线校验"
                  % (bridge_name(m), rail_heights(bm_["rail"])[0]), fontsize=17, x=0.02, ha="left", y=0.985)
     ax = fig.add_axes([0.02, 0.54, 0.73, 0.42])
     g, fr = base_plan(ax, p)
@@ -521,7 +520,7 @@ def cmp_rail(path):
               "旧方案立面    水面段采用矮栏，透视开口较大")
     fig.text(0.02, 0.038,
              "桥中三池、三堰口和浮觞出水点等权    |    全长 1.10 m    站 %.1f%%  /  坐 %.1f%%  /  儿童 %.1f%%"
-             "      低栏对照    站 %.1f%%  /  坐 %.1f%%  /  儿童 %.1f%%。主展柜未增加遮挡。\n"
+             "      低栏对照    站 %.1f%%  /  坐 %.1f%%  /  儿童 %.1f%%。\n"
              "按踏步前缘线竖量。1.10 m 满足三项高度数值，用地归类与防攀构造待报审核定。桥上统计不含水舌。"
              % tuple(100 * s[k][q] for k in ("main_arch_full_1.10", "opt_arch_low_span_0.65") for q in ("stand", "seat", "child")),
              fontsize=11, va="bottom")

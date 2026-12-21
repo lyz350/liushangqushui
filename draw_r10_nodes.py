@@ -5,7 +5,6 @@ import numpy as np
 from matplotlib.patches import Circle, Polygon, FancyArrowPatch
 
 from draw_r9_nodes import sheet, note, leader, dimension, box, INK, MUTED, RUST, BLUE, STONE, LIGHT
-from r10_graphics import zun_section
 from r8_metrics import default_params
 from noise_control import operating_points
 
@@ -50,55 +49,6 @@ def draw_weir(ax):
     note(ax, -1.04, -.44, "二池水面 −0.500", BLUE)
     note(ax, -.92, -.724, "底 −0.650", INK, bbox=dict(fc="white", ec="none", pad=1))
     note(ax, .1, -.883, "二、三池底板顶 −0.650 / −1.150。第三道唇端 x=24.56，回收 160，额定水舌落点 x≈24.275。", MUTED, 10)
-
-
-def draw_zun(ax):
-    """节点 7（R12）：主展柜。函数名 / 文件名 v2_node07_zun.pdf 沿用旧名以兼容出图流程。"""
-    from liushang_core import MAIN_SHOWCASE as MS
-    from zun_display import levels, clearances
-    p = default_params()
-    lv, cl = levels(p), clearances(p)
-    sheet(ax, 0., -1.695, 10, "07    主展柜  /  玄武岩台基与暗钢超白柜", "南北剖面 · 过柜心 x = %.2f m" % p.zun_x)
-    cx = 1.02
-    bottom = p.pool_bottom_z
-    edge = cx - .5*MS["base_d"] - cl["base_south_edge_m"]   # 南池缘 y 6.60
-    box(ax, edge, -1.65, 1.63, .15, STONE, hatch="///")
-    box(ax, edge, bottom, 1.63, .15, WATER)
-    ax.plot([edge, edge+1.63], [p.pool_water_z]*2, c=BLUE)
-    ax.plot([.05, edge, edge], [-1., -1., bottom], c=INK)
-    zun_section(ax, cx, bottom, 3, p)
-    trench = edge + cl["base_south_edge_m"] + MS["base_d"] + cl["base_to_trench_m"]
-    ax.plot([trench]*2, [-1.65, bottom], c=INK, lw=1.2)
-    note(ax, trench+.02, -1.60, "轨槽南缘", MUTED, 9, "left")
-    dimension(ax, cx-.5*MS["base_d"], cx+.5*MS["base_d"], -1.585, "台基 %d" % round(MS["base_d"]*1000))
-    dimension(ax, cx-.5*MS["case_d"], cx+.5*MS["case_d"], lv["top"]+.06, "柜 %d × %d（东西 × 南北）"
-              % (round(MS["case_l"]*1000), round(MS["case_d"]*1000)))
-    dimension(ax, edge, cx-.5*MS["base_d"], -1.47, "%d" % round(cl["base_south_edge_m"]*1000))
-    dimension(ax, cx+.5*MS["base_d"], trench, -1.47, "%d" % round(cl["base_to_trench_m"]*1000))
-    leader(ax, (cx+.14, lv["top"]-.012), (.42, -.40), "顶框 30 · 顶玻 10 超白\n柜顶 %+.3f" % lv["top"], BLUE)
-    leader(ax, (cx+.03, lv["podium_top"]+.18), (.38, -.70), "铸青铜方尊（抽象）\n高 340 · 口 236 见方", RUST)
-    leader(ax, (cx-.27, lv["ring_bottom"]-.03), (.34, -.98), "3000 K 线形灯\n挂南顶框内", RUST)
-    leader(ax, (cx+.36, (lv["base_top"]+lv["dais_top"])/2), (1.60, -1.02), "玄武岩台座 2200 × 760\n出水 100  顶 %+.3f" % lv["dais_top"], INK)
-    leader(ax, (cx+.46, (bottom+lv["base_top"])/2), (1.60, -1.19), "玄武岩台基 2600 × 1000\n水下 50  顶 %+.3f" % lv["base_top"], INK)
-    note(ax, edge+.02, -1.315, "常水 %+.3f" % p.pool_water_z, BLUE, 9, "left")
-    note(ax, .54, -1.62, "池底 %+.3f" % bottom, INK, 9, zorder=6, bbox=dict(fc="white", ec="none", pad=1))
-    ax.plot([1.84]*2, [-1.629, -.34], c=STONE, lw=.8)
-    tier1 = math.hypot(p.zun_y - 5.75, 0.)
-    annotate_lines(ax, 1.94, -.373, [
-        "※01    柱跨定位，静定主展台",
-        "台基长 2600 = 一个柱跨，两端落第 5、6 柱轴 x 10.40 / 13.00。",
-        "柜心 (%.2f, %.2f)；北距轨槽 %d、浮柜扫掠 %d，南距池缘 %d。"
-        % (p.zun_x, p.zun_y, round(cl["base_to_trench_m"]*1000), round(cl["base_to_moving_envelope_m"]*1000),
-           round(cl["base_south_edge_m"]*1000)),
-        "※02    暗钢细框 + 超白夹胶玻璃（与轨道柜同系）",
-        "30 方管框 RAL 7022，四面与顶 10 超白，EPDM 胶条，顶玻可整片南吊。",
-        "柜内暖灰金山石台 720 × 300 × 80，方尊心距一级台边眼位水平 %.2f m。" % tier1,
-        "※03    台基与防水",
-        "玄武岩分块坐浆于池底保护层上，316L 销钉不穿防水层，接缝 5。",
-        "台座内收 200 / 120 成一道阴影线，出水 100 与东北镜池导览板石座同口径。",
-        "※04    换展：停泵停轨，临时作业板自南池缘跨入，展品南出。",
-        "温湿、遮阳与玻璃温升按轨道柜口径，待样板。",
-    ], .108)
 
 
 def draw_teeth(ax):

@@ -216,8 +216,6 @@ def panel_service(ax, ax2, p, R):
         if ps.phase == "upper_drift":
             _rect(ax, (ps.center.x - ps.size[0]/2, ps.center.x + ps.size[0]/2, ps.center.y - 0.22, ps.center.y + 0.22), fc=AMBER, ec="#451a03",
                   lw=0.5)
-    from r10_graphics import zun_plan
-    zun_plan(ax, p)
     b = c4["platform"]
     _rect(ax, b, fc="#a8a29e", ec=INK, lw=1.0, hatch="//")
     ax.text(0.5 * (b[0] + b[1]), 7.35, "西挑台\n(推荐)", ha="center", va="center", fontsize=8.5, fontweight="bold")

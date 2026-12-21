@@ -59,7 +59,7 @@ for (const [g, w, h] of [["S", .6, .26], ["M", .8, .34], ["L", 1.04, .38]] as co
 {
   const water = sd.pool_water_z;
   let railTop = -Infinity;
-  // The "rails" group also carries the fixed main showcase; only GuideRail_* / Sprocket_* ranges count here.
+  // Only GuideRail_* / Sprocket_* ranges count here (R13: the "rails" group holds nothing else; see below).
   for (const b of data.batches.filter((x: {group: string}) => x.group === "rails")) {
     let first = 0;
     for (const [name, count] of b.ranges as [string, number][]) {
@@ -98,14 +98,32 @@ check("V4 tier 1, standing, 26 mm", v4?.eye.join(",") === "21.5,5.75,0.6" &&
   v4.target.join(",") === "26,9.15,-0.9" && v4.lens_mm === 26);
 check("bridge comparison kept separately", data.views.some((v: {name: string}) => v.name === "Compare_Bridge_Rail"));
 check("seven bends", data.water.cup_path.filter((p: {tag:string}) => p.tag.startsWith("bank_")).length === 175);
-check("main showcase view and banks", ["R10_1_Zun", "R10_2_CurvedChannel"].every(n => data.views.some((v: {name:string}) => v.name === n)));
+check("pool-mid view (R10_1_Zun) and banks", ["R10_1_Zun", "R10_2_CurvedChannel"].every(n => data.views.some((v: {name:string}) => v.name === n)));
 {
-  // R12: the tripod zun is gone; the main showcase (MainShowcase_*) stands on a one-bay plinth.
+  // R13: the stand-alone main showcase (R12 MainShowcase_*, R10 tripod Zun_*) is removed; only the 19 floating cases remain.
   const names: string[] = data.batches.flatMap((b: {ranges: [string, number][]}) => b.ranges.map(r => r[0]));
-  const main = names.filter(n => n.startsWith("MainShowcase_"));
-  check("R12 main showcase replaces the tripod zun", main.length === 19 && !names.some(n => n.startsWith("Zun_"))
-        && ["Plinth_Basalt", "Plinth_Dais", "Bronze_FangZun", "Glass_Top"].every(k => main.includes("MainShowcase_" + k)));
-  check("R12 scene meta", data.meta.task === "TK-7Q4M-R12");
+  const main = names.filter(n => n.startsWith("MainShowcase_")).length;
+  const zun = names.filter(n => n.startsWith("Zun_")).length;
+  check("R13 no main showcase (MainShowcase_* = 0, Zun_* = 0)", main === 0 && zun === 0, `MainShowcase_ ${main} / Zun_ ${zun}`);
+  const rails = data.batches.filter((b: {group: string}) => b.group === "rails")
+    .flatMap((b: {ranges: [string, number][]}) => b.ranges.map(r => r[0]));
+  check("R13 rails group = guide rails + sprockets only", rails.length === data.object_counts.rails && rails.length === 10 &&
+    rails.every((n: string) => n.startsWith("GuideRail_") || n.startsWith("Sprocket_")), `${rails.length} objects`);
+  const grade = (g: string) => sd.grades.filter((x: string) => x === g).length;
+  check("R13 19 floating showcases kept (5 S / 10 M / 4 L)", sd.count === 19 && sd.grades.length === 19 &&
+    sd.poses_t0.length === 19 && grade("S") === 5 && grade("M") === 10 && grade("L") === 4, `count ${sd.count}`);
+  check("R13 cup path runs straight through the pool (no Main_E / Main_W detour)",
+    !data.water.cup_path.some((p: {tag: string}) => p.tag.startsWith("Main_")));
+  check("R13 scene meta", data.meta.task === "TK-7Q4M-R13-SYNC");
+}
+{
+  // V7 keeps id "zun" / source R10_1_Zun for interface compatibility, but must not advertise a main showcase.
+  const { VIEW_PRESETS } = await import("../src/camera/views.ts");
+  const v7 = VIEW_PRESETS.find((v: {id: string}) => v.id === "zun");
+  check("V7 preset kept on R10_1_Zun without main-showcase wording", v7?.source === "R10_1_Zun" &&
+    !/主展柜|三足樽|方尊/.test(v7.label + v7.caption));
+  check("follow view listed before V8", VIEW_PRESETS.findIndex((v: {id: string}) => v.id === "follow") <
+    VIEW_PRESETS.findIndex((v: {id: string}) => v.id === "banks"));
 }
 // closed loop + cycle periodicity
 const a = poseOfCase(sd, 3, 0);

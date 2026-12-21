@@ -120,46 +120,26 @@ def test_hidden_return_passes_under_the_deeper_trench():
     assert core.WaterLoopModel(old, core.SiteGeometryBuilder(old)).get_hidden_return_polyline()[1].z == pytest.approx(-2.65)
 
 
-def test_main_showcase_geometry_clearances_and_rays(solids):
-    """R12: the tripod zun is replaced by a column-bay main showcase (MainShowcase_*)."""
-    from zun_display import levels
-    assert not any(s.name.startswith("Zun_") for s in solids)
-    parts = {s.name[len("MainShowcase_"):]: s for s in solids if s.name.startswith("MainShowcase_")}
-    assert len(parts) == 19
-    lv = levels(P)
-    # Plinth spans exactly one colonnade bay, between column axes 10.40 and 13.00.
-    base, dais = parts["Plinth_Basalt"].bbox, parts["Plinth_Dais"].bbox
-    cols = [i * P.column_spacing for i in range(P.colonnade_columns)]
-    assert base[0] == pytest.approx(cols[4]) and base[3] == pytest.approx(cols[5])
-    assert P.zun_x == pytest.approx(.5 * (cols[4] + cols[5]))
-    assert base[2] == pytest.approx(P.pool_bottom_z) and base[5] == pytest.approx(P.pool_water_z - .05)
-    assert dais[2] == pytest.approx(base[5]) and dais[5] == pytest.approx(P.pool_water_z + .10)
-    top = max(q.bbox[5] for q in parts.values())
-    assert top == pytest.approx(lv["top"]) == pytest.approx(-.66)
-    case = parts["Frame_Base"].bbox
-    assert (case[3] - case[0], case[4] - case[1]) == pytest.approx((1.80, .60))
-    # Every part sits within the plinth footprint and nothing but the plinth is below the water line.
-    for name, q in parts.items():
-        assert base[0] - 1e-9 <= q.bbox[0] and q.bbox[3] <= base[3] + 1e-9, name
-        assert base[1] - 1e-9 <= q.bbox[1] and q.bbox[4] <= base[4] + 1e-9, name
-        if not name.startswith("Plinth_"):
-            assert q.bbox[2] >= P.pool_water_z + .10 - 1e-9, name
+def test_no_main_showcase_only_19_floating_cases(solids):
+    """R13: the stand-alone main showcase (R12 MainShowcase_*, R10 tripod Zun_*) is removed; only the
+    19 floating showcases remain, and the interfaces that served it are gone too."""
+    import importlib.util
+    assert not any(s.name.startswith(("MainShowcase_", "Zun_")) for s in solids)
+    assert importlib.util.find_spec("zun_display") is None
+    assert not hasattr(core, "MAIN_SHOWCASE") and not hasattr(P, "zun_x") and not hasattr(P, "zun_y")
+    assert not hasattr(r10_checks, "survey_zun")
     tr = core.ShowcaseTrackModel(P)
-    assert base[1] - P.pool_south_y == pytest.approx(.35)
-    assert tr.trench_south_y - base[4] == pytest.approx(.33)
-    assert tr.showcase_y - P.showcase_depth_y / 2 - base[4] == pytest.approx(.48)
-    result = r10_checks.survey_zun(P, solids)
-    selected, pool_axis = result["candidates"]
-    assert selected["tag"] == "column_bay" and pool_axis["x"] == pytest.approx(tr.x_center)
-    assert selected["cascade_clear"] and selected["bridge_no_loss"]
-    assert selected["bridge_groups"] == 3*3*7
-    assert selected["bridge"] == result["no_main_showcase"] == dict(stand=.140, seat=.114, child=.114)
-    # Top -0.66 stays under the sightlines to the upper run: no part (glass included) occludes it.
-    assert all(v == 0 for v in selected["upper_run_occluded_span_m"].values())
-    assert selected["road"]["rays_clear_pct"] == 100.
-    # From tier 1 (1.70 m off) the 30 mm south top rail crosses the middle row of the 3 x 3 points.
-    assert selected["tier1"]["rays_clear_pct"] == pytest.approx(66.7)
-    assert selected["tier1"]["angle_deg"] == pytest.approx(42.4)
+    poses = tr.get_all_poses(0)
+    assert len(poses) == 19 and sorted(q.grade for q in poses).count("M") == 10
+    cases = {s.name.split("_")[1] for s in solids if s.name.startswith("Showcase_") and s.name.split("_")[1].isdigit()}
+    assert cases == {str(i) for i in range(1, 20)}
+    # Nothing fixed stands in the main pool any more: every solid inside the pool plan below the water
+    # line belongs to the pool itself, the moving track layer, the weirs/cascade or the return pipe.
+    fixed = [s for s in solids if s.bbox[0] < P.pool_length_x - .01 and s.bbox[3] > .01
+             and s.bbox[1] > P.pool_south_y + .01 and s.bbox[4] < tr.trench_south_y - .01
+             and s.bbox[2] < P.pool_water_z and not s.name.startswith(("Water_", "Showcase_", "Pool", "Cascade_"))]
+    assert not fixed, [s.name for s in fixed]
+
 
 def test_banks_and_physical_plan_parity():
     stones, wet, axis = banks.profiles(P, 2.)
@@ -402,20 +382,25 @@ def test_plane_checker_area_orientation_and_union():
 def test_models_and_web_export_content():
     model = rhino3dm.File3dm.Read("liushang_qushui_v2_detailed.3dm")
     objects = {o.Attributes.Name: o for o in model.Objects}
-    assert all(isinstance(objects["MainShowcase_"+n].Geometry, rhino3dm.Mesh)
-               for n in ("Plinth_Basalt", "Plinth_Dais", "Frame_Base", "Glass_Top", "Bronze_FangZun"))
-    assert not any(name.startswith("Zun_") for name in objects)
+    assert len(model.Objects) == 1228
+    assert not any(name.startswith(("MainShowcase_", "Zun_")) for name in objects)
+    base = rhino3dm.File3dm.Read("liushang_qushui_v2.3dm")
+    assert len(base.Objects) == 139
+    assert not any((o.Attributes.Name or "").startswith(("MainShowcase_", "Zun_")) for o in base.Objects)
     for i, z in enumerate((-.15, -.65, -1.15), 1):
         assert objects["Cascade_Bed_%d" % i].Geometry.GetBoundingBox().Max.Z == pytest.approx(z)
     scene = json.loads(Path(WEB).read_text(encoding="utf-8"))
     assert scene["bridge"]["rail"] == "full"
     names = [name for batch in scene["batches"] for name, count in batch["ranges"]]
-    assert "MainShowcase_Bronze_FangZun" in names and "Bank_Flow_Inlay" in names and "ToothPlate_3_Axle" in names
+    assert not any(n.startswith(("MainShowcase_", "Zun_")) for n in names)
+    assert "Bank_Flow_Inlay" in names and "ToothPlate_3_Axle" in names
+    assert len(scene["batches"]) == 82 and scene["object_counts"]["rails"] == 10
     assert sum(n.startswith("Bank_Rock_") for n in names) == 7
     assert sum(n.startswith("EastBridge_Baluster_") for n in names) == 62
-    cups = LineString([r["p"][:2] for r in scene["water"]["cup_path"]])
-    from zun_display import footprints
-    assert cups.distance(box(*[footprints(P)["base"][i] for i in (0, 2, 1, 3)])) > .10
+    # R13: the cup no longer detours north around a main-showcase plinth; it drifts straight west in the pool.
+    tags = [r["tag"] for r in scene["water"]["cup_path"]]
+    assert not any(t.startswith("Main_") for t in tags)
+    assert tags[tags.index("P4") + 1] == "Pool_W"
     assert set(scene["showcases"]["templates"]) == set("SML")
     # R11: KnifeArm replaced by the two-part L bracket (15 -> 16 parts per template).
     assert all(len(parts) == 16 for parts in scene["showcases"]["templates"].values())
@@ -485,12 +470,13 @@ def test_scene_sightlines_match_the_section_and_the_actual_north_rail():
     stop = first_rail_hit(P, (30.45, P.bridge_center_y, 1.95), jet)
     assert stop == pytest.approx((29.27879, 7.32000, 1.03913), abs=1e-4)
     assert first_rail_hit(P, (30.45, P.bridge_center_y, 1.95), (30.45, 8.55, 1.95)) is None
-    from zun_display import levels
     board = next(b for b in GroundElementsModel(P).build_boards()
                  if b.facing == "N" and b.xmin <= core.SECTION_AA_X <= b.xmax)
     outlines = south_lectern_cut(board, core.SECTION_AA_X)
     vertices = [pt for loop in outlines for pt in loop]
-    # Sightline to the exhibit centre clears the desk's sloping shoulder (A-A stays at x 12.30).
-    z_ex = levels(P)["exhibit_centre"]
-    clearance = min(1.60 + (z_ex-1.60)*y/P.zun_y - z for y, z in vertices)
-    assert .11 < clearance < .13   # R12: exhibit centre -0.95 (R10 zun -0.83: 0.16 m)
+    # Sightline to the upper-run showcase centre clears the desk's sloping shoulder (A-A stays at x 12.30).
+    # R13: no main showcase, so the A-A section / scene 2 aim at the upper-run case (y 8.65, z -0.80).
+    tr = core.ShowcaseTrackModel(P)
+    y_t, z_t = tr.showcase_y, P.pool_water_z + P.height_up_m
+    clearance = min(1.60 + (z_t-1.60)*y/y_t - z for y, z in vertices)
+    assert .28 < clearance < .31   # R12 main-showcase exhibit centre -0.95: 0.12 m

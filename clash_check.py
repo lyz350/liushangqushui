@@ -51,12 +51,6 @@ Clash = namedtuple("Clash", "a b depth_m overlap_m mode")
 
 # Embedment that is construction, not a clash: pad footings cast into the
 # paved terrace build-up (SW_Terrace_* is the 0.30 m paving/fill mass).
-def _within_xy(bbox, zone, tol):
-    """bbox = Solid.bbox (xmin, ymin, zmin, xmax, ymax, zmax); zone = (x0, x1, y0, y1)."""
-    return (bbox[0] >= zone[0] - tol and bbox[3] <= zone[1] + tol
-            and bbox[1] >= zone[2] - tol and bbox[4] <= zone[3] + tol)
-
-
 FOOTING_SCAN_M = 0.01   # scan-line spacing of the footing support check
 
 
@@ -123,15 +117,6 @@ def _footing_rule(A, B, tol, hosts=()):
 
 # Construction embedment, not clashes -- each with geometric limits; a pair that
 # matches a pattern but breaks its limit is reported as a clash.
-def _wet_plinth(plinth, pool, tol, hosts):
-    # R12 main showcase: only the basalt base / bluestone dais stand in the shallow pool,
-    # wholly over the shallow floor, seated on it, rising at most 0.10 m above the water.
-    if not _within_xy(plinth.bbox, pool.bbox[[0, 3, 1, 4]], tol) or plinth.bbox[2] < pool.bbox[2] - tol:
-        return "plinth not over shallow floor"
-    if plinth.bbox[5] > pool.bbox[5] + .10 + tol:
-        return "plinth more than 0.10 m out of the water"
-
-
 def _riding(part, host, tol, hosts):
     """R11: the wall carriage wraps the C-channel and engages the sprocket; on the
     turns carriage and horizontal arm pass the south slot of the housing.  Allowed
@@ -157,8 +142,6 @@ def _riding(part, host, tol, hosts):
 ALLOWED_RULES = (
     ("carriage / L-bracket arm riding the rail", lambda s: s.name.endswith(("_WallCarriage", "_LBracket_Arm_36x60")),
      lambda s: s.name.startswith(("GuideRail_", "Sprocket_")), _riding),
-    ("main showcase plinth in shallow water", lambda s: s.name.startswith("MainShowcase_Plinth_"),
-     lambda s: s.name == "Water_Main_Pool_Shallow", _wet_plinth),
     ("footing in SW terrace fill", lambda s: s.kind == "footing", lambda s: s.name.startswith("SW_Terrace_"),
      _footing_rule),
     # R6: no lift rule any more -- the tier terraces are cut around the shaft, so any lift
@@ -168,12 +151,12 @@ ALLOWED_RULES = (
 # Elements added in R4/R5 that are checked against every other site solid.
 NEW_SITE_PREFIXES = ("西楼梯", "WestStair_", "WestLift_", "Lectern_", "Nosing_", "Tactile_", "Light_",
                      # R8: bamboo paving, stone bridge, vertical display boards
-                     "Bamboo_", "EastBridge_", "DisplayBoard_", "MainShowcase_", "ToothPlate_")
+                     "Bamboo_", "EastBridge_", "DisplayBoard_", "ToothPlate_")
 # R11: the kinetic showcase layer (cases, L brackets, carriages, rails, sprockets) at t=0.
 # Each showcase is one assembly; different assemblies and the static site may only touch.
 TRACK_PREFIXES = ("Showcase_", "GuideRail_", "Sprocket_")
 # R8 elements whose own parts are also checked against each other (they may only touch)
-INTRA_CHECKED_PREFIXES = ("Bamboo_", "EastBridge_", "DisplayBoard_", "MainShowcase_", "ToothPlate_")
+INTRA_CHECKED_PREFIXES = ("Bamboo_", "EastBridge_", "DisplayBoard_", "ToothPlate_")
 
 
 # ---------------------------------------------------------------------------

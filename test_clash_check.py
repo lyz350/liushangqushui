@@ -30,9 +30,8 @@ def test_no_clash_inside_any_pavilion(report):
 
 def test_no_clash_with_detailed_site(report):
     assert not report["context"], _fmt(report["context"])
-    # R12 主展柜只有玄武岩台基 / 台座立在浅水中（坐池底、出水 ≤ 0.10 m）。
+    # R13：已删去独立主展柜，浅水池中不再有任何允许的嵌入。
     assert all(("Footing" in c.a and "SW_Terrace_" in c.b) or (c.a.startswith("WestLift_") and c.b.startswith("Zone_tier"))
-               or (c.a.startswith("MainShowcase_Plinth_") and c.b == "Water_Main_Pool_Shallow")
                for c in report["allowed"])
 
 
@@ -113,18 +112,26 @@ def test_allowed_embedment_has_geometric_limits():
 
 
 
-def test_main_showcase_plinth_in_water_is_limited():
-    # R12: only MainShowcase_Plinth_* may stand in the shallow pool, seated on the floor and at most
-    # 0.10 m out of the water; anything taller, floating, or another part is a clash.
+def test_no_main_showcase_and_nothing_else_stands_in_the_pool():
+    # R13: the stand-alone main showcase is removed, so the old "plinth in shallow water" rule is gone too:
+    # any solid standing in the shallow pool -- including a would-be MainShowcase_Plinth_* -- is a clash.
+    assert not any(rule[0].startswith("main showcase") for rule in cc.ALLOWED_RULES)
+    assert not any(p.startswith(("MainShowcase_", "Zun_")) for p in cc.NEW_SITE_PREFIXES + cc.INTRA_CHECKED_PREFIXES)
     pool = cc.solid_from_part(_box("Water_Main_Pool_Shallow", "water", 0, 24.6, 6.6, 8.28, -1.5, -1.35), "site")
-    ok = cc.solid_from_part(_box("MainShowcase_Plinth_Basalt", "inkstone", 10.4, 13, 6.95, 7.95, -1.5, -1.4), "s")
-    dais = cc.solid_from_part(_box("MainShowcase_Plinth_Dais", "inkstone", 10.6, 12.8, 7.07, 7.83, -1.4, -1.25), "s")
-    tall = cc.solid_from_part(_box("MainShowcase_Plinth_Tall", "inkstone", 1, 2, 7, 8, -1.5, -1.2), "s")
-    case = cc.solid_from_part(_box("MainShowcase_Frame_Base", "steel_dark", 3, 4, 7, 8, -1.5, -1.3), "s")
-    found, allowed = cc.find_clashes([ok, dais, tall, case], [pool])
-    assert sorted(c.a for c in allowed) == ["MainShowcase_Plinth_Basalt", "MainShowcase_Plinth_Dais"]
-    assert sorted(c.a for c in found) == ["MainShowcase_Frame_Base", "MainShowcase_Plinth_Tall"]
-    assert "beyond limit" in next(c for c in found if c.a.endswith("Tall")).mode
+    plinth = cc.solid_from_part(_box("MainShowcase_Plinth_Basalt", "inkstone", 10.4, 13, 6.95, 7.95, -1.5, -1.4), "s")
+    found, allowed = cc.find_clashes([plinth], [pool])
+    assert not allowed and [c.a for c in found] == ["MainShowcase_Plinth_Basalt"]
+
+
+def test_detailed_site_has_no_main_showcase_and_19_clash_free_showcases(report):
+    names = [s.name for s in cc.detailed_site_solids()]
+    assert not any(n.startswith(("MainShowcase_", "Zun_")) for n in names)
+    from liushang_core import ShowcaseTrackModel
+    from r8_metrics import default_params
+    poses = ShowcaseTrackModel(default_params()).get_all_poses(0)
+    assert len(poses) == 19
+    assert sorted({n.split("_")[1] for n in names if n.startswith("Showcase_") and n.split("_")[1].isdigit()}, key=int) == [str(i) for i in range(1, 20)]
+    assert not report["track"], _fmt(report["track"])
 
 def test_every_pavilion_count_is_checked(report):
     assert sorted(report["by_count"]) == [3, 4, 5]

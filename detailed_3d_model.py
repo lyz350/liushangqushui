@@ -40,8 +40,9 @@ import stone_bridge
 
 
 R10_NAMED_VIEWS = (
-    # R12：视图名沿用 R10_1_Zun（Web / 渲染接口兼容），内容为主展柜；一级台阶（眼高 +0.60）
-    # 站在柱跨中线 x 11.70 上正对望北：构图左右对称，身后第 5、6 根柱透过柜体落在两端框内，浮柜队列在中景横过。
+    # 视图名 R10_1_Zun 仅为 Web / 渲染接口兼容而保留（R13 起已无独立主展柜，也不是三足樽）。
+    # 一级台阶（眼高 +0.60）站在柱跨中线 x 11.70 上正对望北：看主池中段水面与贴水西漂的环流浮展队列，
+    # 身后第 5、6 根柱居中对称。
     ("R10_1_Zun", (11.70, 4.75, .60), (11.70, 8.40, -.70), 24.),
     ("R10_2_CurvedChannel", (6.35, .26, 1.60), (12.30, 1.82, -.06), 28.),
 )
@@ -900,14 +901,7 @@ def _build_kinetic_showcases_layer(
             _make_attrs(layer_idx, f"Sprocket_Wheel_{end_lbl}", mats["stainless"], (185, 192, 200)),
         )
 
-    # R12 主展柜（取代三足樽；入口名 zun_parts 仅为兼容，部件名为 MainShowcase_*）。
-    from zun_display import zun_parts
-    main_rgb = {"glass": (200, 232, 242), "inkstone": (34, 38, 42), "bluestone": (82, 90, 98),
-                "steel_dark": (46, 52, 58), "granite_bridge": (176, 170, 160), "bronze_slip": (150, 112, 64),
-                "led": (255, 214, 150)}
-    for part in zun_parts(params):
-        _add_part_mesh(model, part, _make_attrs(layer_idx, part.name, mats[part.kind],
-                                               main_rgb.get(part.kind, (168, 143, 103))))
+    # R13：已删去独立主展柜（R12 MainShowcase_*），L3 只有 19 只环流浮展柜。
 
     frame_t = 0.025
     glass_t = 0.010

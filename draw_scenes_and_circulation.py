@@ -5,7 +5,7 @@ draw_scenes_and_circulation.py
 
 输出（200 DPI，与本脚本同目录）：
   1. v2_scene1_peak_cascade.png      场景一：课间 10 分钟 · 东石桥北栏与跌水视线（沿 y = bridge_center_y 东西向剖透视）
-  2. v2_scene2_offpeak_reading.png   场景二：上课平峰 · 一级临池看主展与浮觞（沿 x = 12.3 南北向剖透视）
+  2. v2_scene2_offpeak_reading.png   场景二：上课平峰 · 一级临池看浮觞展柜（沿 x = 12.3 南北向剖透视）
   3. v2_circulation_and_widths.png   到达方向、连续通行带与净宽（平面）
 
 所有场地几何/标高/数值均从 liushang_core 的 API 与 SiteParameters 读取（推荐方案 = build_default_comparison_schemes()
@@ -36,7 +36,7 @@ DPI = 200
 INCH_M = 0.0254
 
 # ------------------------------------------------------------------ 绘图常量（非场地坐标）
-SECTION_X = lc.SECTION_AA_X   # 与 A-A 同站（池心 12.30，R12 起不随主展柜心）
+SECTION_X = lc.SECTION_AA_X   # 与 A-A 同站（池心 12.30）
 SHOULDER_W = 0.45           # 人体肩宽 (m)
 EYE_BELOW_TOP = 0.15        # 眼点低于头顶 (m)：站姿 1.70 m 时眼高 1.55 m
 EYE_H_STAND = 1.55
@@ -491,15 +491,12 @@ def build_scene2(p, res, out_path):
         if xa <= SECTION_X <= xb:
             ax.add_patch(Rectangle((ya, bottom), yb-ya, top-bottom,
                                    fc="#9a8c75", ec="#534d42", lw=.6, zorder=14))
-    from r10_graphics import zun_section
     from channel_banks import sections
     station = np.array(list(sections(p, p.channel_width_b)))
     for a, b in ((y_e0, np.interp(SECTION_X, station[:, 0], station[:, 1])),
                  (np.interp(SECTION_X, station[:, 0], station[:, 2]), y_e1)):
         if b-a > .001:
             ax.add_patch(Rectangle((a, -.15), b-a, .20, fc="#9a8c75", ec="#534d42", lw=.6, zorder=14))
-    zun_section(ax, p.zun_y, zb, layer=18)
-    ax.text(p.zun_y, -.58, "主展柜", ha="center", va="bottom", fontsize=8, color="#705034", zorder=22)
     # --- 人物（侧视，朝北）
     pw = 5.95
     eye_w = wheelchair_user(ax, pw, z1, 1, PEOPLE[3], z=30)
@@ -513,9 +510,8 @@ def build_scene2(p, res, out_path):
     ax.text(4.30, z2 + 1.72, "观展者", **lab)
     ax.text(pw + 0.55, z1 + 1.40, "轮椅使用者\n眼高 1.15 m", **lab)
 
-    # --- 轮椅使用者视线（俯角用 atan 计算）
-    from zun_display import levels as main_levels
-    tgt = (p.zun_y, main_levels(p)["exhibit_centre"])
+    # --- 轮椅使用者视线（俯角用 atan 计算）：R13 起无独立主展柜，目标取上程浮柜中心
+    tgt = (y_sc, z_up)
     dy, dz = tgt[0] - eye_w[0], eye_w[1] - tgt[1]
     ang_w = math.degrees(math.atan2(dz, dy))
     ax.annotate("", xy=tgt, xytext=eye_w, arrowprops=dict(arrowstyle="-|>", color=C_RED, lw=1.5, ls=(0, (5, 3)), shrinkA=0, shrinkB=0,
@@ -558,13 +554,13 @@ def build_scene2(p, res, out_path):
     # --- 比例尺 / 剖切说明
     scale_bar(ax, y_lo + 0.6, z_hi - 1.0, "1:50", 5.0, 1.0)
 
-    fig_header(fig, "场景二：上课平峰 · 一级临池看主展与浮觞",
+    fig_header(fig, "场景二：上课平峰 · 一级临池看浮觞展柜",
                f"沿 x = {SECTION_X:.1f} 南北向剖透视，由东向西看（左南右北）· y 从 0 到 {p.site_depth_y:.1f} · 轮椅使用者坐姿眼高 {EYE_H_WHEELCHAIR:.2f} m · 推荐方案 V2-A", FIG_W, FIG_H)
     info_box(fig, AX_L / FIG_W, 0.30 / FIG_H, [
         "上课平峰 · 模型数值",
         f"平峰同时驻留 {dp['offpeak_simultaneous_dwell']} 人    单柜阅读停留 {kin['reading_dwell_sec']:.1f} s    "
         f"6 分钟参观可览 {dp['exhibits_viewed_per_6min_visit']} 个展柜    展柜 / 池水流速比 {kin['speed_ratio_vs_pool_water']:.3f}",
-        f"轮椅使用者（一级台阶 {z1:.2f}）看主展品，水平距离 {dy:.2f} m，高差 {dz:.2f} m，俯角 = atan({dz:.2f} / {dy:.2f}) = {ang_w:.1f}°（站姿读者 {ang_s:.1f}°）",
+        f"轮椅使用者（一级台阶 {z1:.2f}）看上程浮柜，水平距离 {dy:.2f} m，高差 {dz:.2f} m，俯角 = atan({dz:.2f} / {dy:.2f}) = {ang_w:.1f}°（站姿读者 {ang_s:.1f}°）",
         "注：人流数为模型假设值，待现场两时段实测替换。",
     ], fontsize=10)
     fig.savefig(out_path, dpi=DPI)
@@ -639,13 +635,12 @@ def build_circulation(p, res, out_path):
 
     import r10_graphics as graphics
     graphics.banks(ax, p)
-    graphics.zun_plan(ax, p, label=False)
     graphics.case_plan(ax, p, z=6)
     tx = dict(fontsize=7.5, color="#333333", ha="center", va="center", zorder=8)
     ax.text(19.4, .30, "第三级 · 七矶曲岸  净宽 ≥1.18", **tx)
     ax.text(20.0, 3.6, f"第二级台阶 · 观赏区 {-p.total_drop_m / 3:.2f}", **tx)
     ax.text(20.0, 5.6, f"第一级台阶 · 观赏区 {-2 * p.total_drop_m / 3:.2f}", **tx)
-    ax.text(13.0, 9.67, f"三档 19 柜 + 柱跨主展柜（水面 {p.pool_water_z:.2f}）", fontsize=9, color="#1c4f7a", ha="center", va="center", zorder=8)
+    ax.text(13.0, 9.67, f"三档 19 只环流浮展柜（水面 {p.pool_water_z:.2f}）", fontsize=9, color="#1c4f7a", ha="center", va="center", zorder=8)
     ax.text(3.0, 12.45, "北侧檐廊 0.00", fontsize=8, color="#7a5a22", ha="center", va="center", zorder=8)
     ax.text(x_site - 0.3, 3.0, "东边缘带", fontsize=7, color="#555", rotation=90, ha="center", va="center", zorder=8)
     ax.text(0.45, 0.33, "南边缘带", fontsize=6.5, color="#555", ha="left", va="center", zorder=8)

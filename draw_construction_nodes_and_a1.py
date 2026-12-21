@@ -371,6 +371,18 @@ def draw_node_4_pavilion_and_hatch(ax):
     r9.note(ax, 6.33, -2.37, "及井下回水管段", r9.RUST)
 
 
+def draw_node_7_retired(ax) -> None:
+    """节点 7 原为 R12 主展柜（v2_node07_zun.pdf）。R13 删去独立主展柜后撤销，编号保留不复用。"""
+    ax.set_axis_off()
+    ax.add_patch(MplRect((0.02, 0.06), 0.96, 0.88, transform=ax.transAxes, facecolor="#F8FAFC",
+                         edgecolor="#94A3B8", lw=1.0, linestyle="--"))
+    ax.text(0.5, 0.60, "07    节点已撤", transform=ax.transAxes, ha="center", va="center",
+            fontsize=20, fontweight="bold", color="#64748B")
+    ax.text(0.5, 0.40, "R13 删去独立主展柜（原 MainShowcase_* 19 件），主池只留 19 只环流浮展柜。\n"
+            "编号保留不复用；浮柜构造见节点 01。", transform=ax.transAxes, ha="center", va="center",
+            fontsize=11, color="#64748B", linespacing=1.6)
+
+
 def generate_tectonic_nodes_figure(out_path: str) -> str:
     fig = plt.figure(figsize=(25.6, 25.5), dpi=200)
     fig.patch.set_facecolor(COLOR_BG)
@@ -384,9 +396,8 @@ def generate_tectonic_nodes_figure(out_path: str) -> str:
     detail.savefig(os.path.join(CURRENT_DIR, "v2_node01_track.pdf"))
     plt.close(detail)
     r9.print_detail(r10.draw_weir, os.path.join(CURRENT_DIR, "v2_node02_weir.pdf"))
-    r10.draw_zun(fig.add_subplot(grid[3, 0]))
+    draw_node_7_retired(fig.add_subplot(grid[3, 0]))
     r10.draw_teeth(fig.add_subplot(grid[3, 1]))
-    r9.print_detail(r10.draw_zun, os.path.join(CURRENT_DIR, "v2_node07_zun.pdf"))
     r9.print_detail(r10.draw_teeth, os.path.join(CURRENT_DIR, "v2_node08_teeth.pdf"))
     r9.draw_bridge(fig.add_subplot(grid[1, 0]))
     r9.print_detail(r9.draw_bridge, os.path.join(CURRENT_DIR, "v2_node03_arch.pdf"))
@@ -399,7 +410,7 @@ def generate_tectonic_nodes_figure(out_path: str) -> str:
     r9.print_detail(r9.draw_boards, os.path.join(CURRENT_DIR, "v2_node06_boards.pdf"))
 
     fig.suptitle(
-        "同济大学 CAUP C楼南侧下沉广场「流觞曲水」(V2-A) · 八个关键构造节点剖面详图 (1:10 / 1:20)",
+        "同济大学 CAUP C楼南侧下沉广场「流觞曲水」(V2-A) · 七个关键构造节点剖面详图 (1:10 / 1:20)",
         fontsize=14.5,
         fontweight="bold",
         color=COLOR_INK,
@@ -408,7 +419,7 @@ def generate_tectonic_nodes_figure(out_path: str) -> str:
     fig.text(
         0.5,
         0.942,
-        "统一材料谱系：福鼎黑/芝麻灰花岗岩 · RAL 7016 深灰钢铝 · 316L 拉丝不锈钢 · 炭化重竹格栅 · 8+1.52PVB+8 超白夹胶玻 · 玄武岩主展台基 · 24V DC IP68 暗藏光效",
+        "统一材料谱系：福鼎黑/芝麻灰花岗岩 · RAL 7016 深灰钢铝 · 316L 拉丝不锈钢 · 炭化重竹格栅 · 8+1.52PVB+8 超白夹胶玻 · 24V DC IP68 暗藏光效",
         fontsize=9.2,
         color=COLOR_MUTED,
         ha="center",
@@ -416,7 +427,7 @@ def generate_tectonic_nodes_figure(out_path: str) -> str:
     fig.text(
         0.5,
         0.014,
-        "设计标高基准：三级踏面 0.00 / -0.50 / -1.00 m ｜ 水面 -1.35 m ｜ 池底 -1.50 m ｜ 北墙轨槽 %.2f m ｜ 东跨石桥 +0.40 m ｜ 流量 Q = 216 m³/h (简算 %.3f kW) ｜ 19 柜循环 (19.5 min) + 1 座主展柜"
+        "设计标高基准：三级踏面 0.00 / -0.50 / -1.00 m ｜ 水面 -1.35 m ｜ 池底 -1.50 m ｜ 北墙轨槽 %.2f m ｜ 东跨石桥 +0.40 m ｜ 流量 Q = 216 m³/h (简算 %.3f kW) ｜ 19 柜循环 (19.5 min)"
         % (summary()["trench"], summary()["kw"]),
         fontsize=8.6,
         color=COLOR_MUTED,
@@ -459,7 +470,7 @@ def draw_mini_visual(axes, mod_id: str, box_x: float, box_y: float, box_w: float
             FancyBboxPatch((ix + iw * 0.53, iy + 8), iw * 0.43, ih - 16, boxstyle="round,pad=2", facecolor="#FEF3C7", edgecolor="#D97706", lw=1.0, zorder=8)
         )
         axes.text(ix + iw * 0.255, iy + ih * 0.5, "驱动一 · 曲水回路\n重力 + 地下泵回\n216 m³/h · 简算 %.3f kW\n可见 %.2f%%" % (summary()["kw"], summary()["visible"]), fontsize=5.9, ha="center", va="center", color="#0369A1", fontweight="bold", zorder=9)
-        axes.text(ix + iw * 0.745, iy + ih * 0.5, "驱动二 · 循环展柜\n贴北墙 XZ 闭环轨\n19 柜 19.5 min + 主展柜\n速度比 γ = 0.408", fontsize=5.9, ha="center", va="center", color="#B45309", fontweight="bold", zorder=9)
+        axes.text(ix + iw * 0.745, iy + ih * 0.5, "驱动二 · 循环展柜\n贴北墙 XZ 闭环轨\n19 柜 19.5 min\n速度比 γ = 0.408", fontsize=5.9, ha="center", va="center", color="#B45309", fontweight="bold", zorder=9)
     elif mod_id == "B1-03":
         ratios = [0.236, 0.184, 0.168, 0.151, 0.157, 0.104]
         colors = ["#0284C7", "#38BDF8", "#F59E0B", "#FBBF24", "#64748B", "#7C3AED"]
@@ -534,22 +545,16 @@ def draw_mini_visual(axes, mod_id: str, box_x: float, box_y: float, box_w: float
             axes.add_patch(MplPolygon([display_xy(*pt) for pt in rock], facecolor="#958973",
                                       edgecolor="#574f43", lw=.35, zorder=8))
         axes.plot(*zip(*(display_xy(*pt) for pt in axis)), color="#224658", lw=.9, zorder=8)
-        # R12 主展柜台基（一柱跨 2.60 × 1.00）
-        from liushang_core import MAIN_SHOWCASE as _MS
-        bl, bd = _MS["base_l"], _MS["base_d"]
-        axes.add_patch(MplRect((px0 + pw*(p.zun_x - bl/2)/p.site_length_x, py0 + ph*(1-(p.zun_y + bd/2)/p.site_depth_y)),
-                               pw*bl/p.site_length_x, ph*bd/p.site_depth_y, facecolor="#3B4249", edgecolor="#14181C",
-                               lw=.7, zorder=9))
         axes.add_patch(MplRect((px0 + pw * 0.84, py0 + ph * 0.42), pw * 0.15, ph * 0.11, facecolor="#DC2626", edgecolor="#FFFFFF", lw=0.8, zorder=9))
         axes.add_patch(MplRect((px0 + 4, py0 + ph * 0.64), pw * 0.13, ph * 0.30, facecolor="#DDD6FE", edgecolor="#7C3AED", lw=0.8, zorder=9))
         axes.plot([px0 + pw * 0.37, px0 + pw * 0.37], [py0 - 3, py0 + ph + 3], color="#E11D48", lw=0.9, linestyle="--", zorder=9)
         axes.plot([px0 - 3, px0 + pw + 3], [py0 + ph * 0.33, py0 + ph * 0.33], color="#E11D48", lw=0.9, linestyle="--", zorder=9)
-        axes.text(px0 + pw * 0.36, py0 + ph * 0.33, "19 柜 + 主展柜", fontsize=5.8, color="#0369A1", fontweight="bold", ha="center", va="center", zorder=9)
+        axes.text(px0 + pw * 0.36, py0 + ph * 0.33, "19 只环流浮展柜", fontsize=5.8, color="#0369A1", fontweight="bold", ha="center", va="center", zorder=9)
         axes.text(px0 + pw * 0.52, py0 + ph * 0.64, "观赏区 135.76m² · 净 119.02m²", fontsize=5.6, color="#B45309", fontweight="bold", ha="center", va="center", zorder=9)
     elif mod_id == "B2-02":
         layer_cols = [
             ("#DDD6FE", "#7C3AED", "L4 亭/台/桥/梯"),
-            ("#FEF3C7", "#D97706", "L3 三档柜与主展柜"),
+            ("#FEF3C7", "#D97706", "L3 三档环流浮展柜"),
             ("#BAE6FD", "#0284C7", "L2 曲水+三堰"),
             ("#E2E8F0", "#475569", "L1 台阶基底"),
         ]
@@ -592,7 +597,7 @@ def draw_mini_visual(axes, mod_id: str, box_x: float, box_y: float, box_w: float
             lw=1.4,
             zorder=8,
         )
-        axes.text(ix + iw * 0.24, iy + ih * 0.15, "A-A 南北剖 (X=12.3m · 轨槽 %.2fm 与主展柜)" % summary()["trench"], fontsize=5.6, ha="center", color="#E11D48", fontweight="bold", zorder=9)
+        axes.text(ix + iw * 0.24, iy + ih * 0.15, "A-A 南北剖 (X=12.3m · 轨槽 %.2fm 与浮柜)" % summary()["trench"], fontsize=5.6, ha="center", color="#E11D48", fontweight="bold", zorder=9)
         axes.plot(
             [mid_x + 12, mid_x + iw * 0.26, mid_x + iw * 0.32, mid_x + iw * 0.38, mid_x + iw * 0.46],
             [iy + ih * 0.80, iy + ih * 0.80, iy + ih * 0.58, iy + ih * 0.42, iy + ih * 0.28],
@@ -610,7 +615,7 @@ def draw_mini_visual(axes, mod_id: str, box_x: float, box_y: float, box_w: float
             ("节点 4 (1:20)", "泵房与井口\n避开竹面", "#7C3AED"),
             ("节点 5 (1:10)", "竹铺装与排水", "#956236"),
             ("节点 6 (1:20)", "竖板与柱靴", "#0369A1"),
-            ("节点 7 (1:10)", "主展柜\n台基与柜体", "#96612C"),
+            ("节点 7", "已撤\n(R13 删主展柜)", "#94A3B8"),
             ("节点 8 (1:10)", "碎水齿板\n轴与限位", "#0369A1"),
         ]
         tile_w = (iw - 8 * (len(node_labels) - 1)) / len(node_labels)
@@ -623,7 +628,7 @@ def draw_mini_visual(axes, mod_id: str, box_x: float, box_y: float, box_w: float
         half_w = (iw - 12) * 0.5
         axes.add_patch(MplRect((ix, iy + 2), half_w, ih - 4, facecolor="#DBEAFE", edgecolor="#0284C7", lw=1.0, zorder=8))
         axes.add_patch(MplRect((ix + half_w + 12, iy + 2), half_w, ih - 4, facecolor="#1E293B", edgecolor="#D97706", lw=1.0, zorder=8))
-        axes.text(ix + half_w * 0.5, iy + ih * 0.5, "R10_1_Zun  ·  30 mm\n一级台阶看主展柜与浮柜、柱跨", fontsize=6.1, ha="center", va="center", color="#0F172A", fontweight="bold", zorder=9)
+        axes.text(ix + half_w * 0.5, iy + ih * 0.5, "R10_1_Zun  ·  30 mm\n一级台阶看主池中段与浮柜、柱跨", fontsize=6.1, ha="center", va="center", color="#0F172A", fontweight="bold", zorder=9)
         axes.text(ix + half_w * 1.5 + 12, iy + ih * 0.5, "R10_2_CurvedChannel  ·  28 mm\n渠首平视交错石矶与深色底带", fontsize=6.1, ha="center", va="center", color="#FEF3C7", fontweight="bold", zorder=9)
 
 
@@ -777,8 +782,8 @@ def generate_a1_layout_figure(out_path: str) -> str:
         ("B2-02", "[08] 四层轴测爆炸图", 384, 78, 190, 195, "东北 35°", "#7C3AED", False),
         ("B2-03", "[09] 沿环展开水力与展柜立面图 (0–81.66m)", 20, 283, 554, 102, "1:150", "#0284C7", False),
         ("B2-04", "[10] 控制性大剖面 A-A (X=12.3m) 与 B-B (Y=8.55m)", 20, 395, 554, 118, "1:50", "#DC2626", False),
-        ("B2-05", "[11] 八个关键建筑构造节点剖面详图 (含材料层次与毫米标注)", 20, 523, 554, 138, "1:20 / 1:10", "#475569", False),
-        ("B2-06", "[12] R10 人视机位 · 一级看主展柜与渠首看曲岸", 20, 671, 554, 150, "待重渲", "#D97706", False),
+        ("B2-05", "[11] 七个关键建筑构造节点剖面详图 (含材料层次与毫米标注)", 20, 523, 554, 138, "1:20 / 1:10", "#475569", False),
+        ("B2-06", "[12] R10 人视机位 · 一级看浮柜与渠首看曲岸", 20, 671, 554, 150, "待重渲", "#D97706", False),
     ]
 
     a1_02_flows = [

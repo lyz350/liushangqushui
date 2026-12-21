@@ -28,7 +28,6 @@ if _HERE not in sys.path:
 import display_boards
 import r10_graphics as r10
 from r9_details import profile, north_projection
-import math
 from liushang_core import (
     SECTION_AA_X,
     DualPeriodEvaluator,
@@ -135,7 +134,6 @@ def run_v2_simulation(output_dir: str = _HERE):
     # 循环展柜运行轴线 (y=8.65) 与 地上/水下展柜
     ax1.plot([1.0, 23.6], [track.showcase_y, track.showcase_y], color="#d97706", linewidth=1.4, linestyle="-.", zorder=7, label="循环展柜轴线 (y=8.65)")
     r10.case_plan(ax1, rec_params, z=8)
-    r10.zun_plan(ax1, rec_params)
 
     # 地面要素：阅读台、亭簇、石桥、西楼梯
     for b in ground.build_boards():
@@ -254,7 +252,7 @@ def run_v2_simulation(output_dir: str = _HERE):
 
     ax3a = fig.add_subplot(inner_sec[0, 0])
     ax3a.set_facecolor("#ffffff")
-    ax3a.set_title("3A. A-A 南北剖面（X=12.30 m）    曲岸、阅读台、主展柜与 L 柜投影", fontsize=10.5, weight="bold", pad=6)
+    ax3a.set_title("3A. A-A 南北剖面（X=12.30 m）    曲岸、阅读台与 L 柜投影", fontsize=10.5, weight="bold", pad=6)
     ty0 = track.trench_south_y
     sec_y = [-.4, .48, .48, .6, .6, 2.6, 2.6, 2.72, 2.72, 4.6, 4.6, 6.6, 6.6, ty0, ty0, 10.7, 10.7, 12.7, 12.7]
     tz = track.trench_floor_z
@@ -274,12 +272,6 @@ def run_v2_simulation(output_dir: str = _HERE):
     for loop in r10.south_lectern_cut(south_board, SECTION_AA_X):
         ax3a.add_patch(MplPolygon(loop, closed=True, facecolor="#15803d", edgecolor="#052e16"))
     ax3a.text(2.95, -1.75, f"阅读台高点 +{south_board.zmax:.3f}m", fontsize=7.0, color="#166534", ha="left")
-    r10.zun_section(ax3a, rec_params.zun_y, rec_params.pool_bottom_z)
-    from zun_display import levels as main_levels
-    z_ex = main_levels(rec_params)["exhibit_centre"]
-    ax3a.plot([0.0, rec_params.zun_y], [1.60, z_ex], color="#16a34a", linestyle="--", linewidth=1.3, zorder=8)
-    ax3a.text(4.5, 0.62, "南路看主展 · 俯角 %.1f°" % math.degrees(math.atan2(1.60 - z_ex, rec_params.zun_y)),
-              fontsize=7.5, color="#15803d", ha="center", rotation=-13)
     showcase_width, showcase_depth, showcase_height = track.case_size("L")
     # 檐廊顶板 + 悬臂与上下双轨展柜
     ax3a.plot([10.7, 12.7], [3.60, 3.60], color="#1e293b", linewidth=2.6)

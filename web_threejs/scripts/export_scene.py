@@ -280,11 +280,8 @@ def cup_path(params, site, water, hyd):
         pts.append(("Weir%d_lip" % (k + 1), (jet["lip_x"], ycas, jet["lip_top_z"]), jet["speed_mps"]))
         pts.append(("Weir%d_foot" % (k + 1), (jet["foot_x"], ycas, z_lo), vcas))
     pts += [
+        # R13: no main showcase any more -- the cup drifts straight west through the main pool.
         ("P4", (params.pool_length_x - 0.8, 7.45, pw), vpool),
-        # R12: pass the main showcase plinth (one column bay, x 10.40..13.00, north face y 7.95)
-        # on its north, between the plinth and the moving cases (south face y 8.43).
-        ("Main_E", (params.zun_x+1.5, 8.12, pw), vpool),
-        ("Main_W", (params.zun_x-1.5, 8.12, pw), vpool),
         ("Pool_W", (2., 7.5, pw), vpool),
         ("P5", (0.4 + 0.6, 9.5, pw), vpool),
     ]
@@ -387,7 +384,7 @@ def export(params=None):
     plat_spec = [q for q in ground.build_west_lift_parts() if q.kind == "lift_platform"][0]
     data = OrderedDict()
     data["meta"] = {
-        "task": "TK-7Q4M-R12",
+        "task": "TK-7Q4M-R13-SYNC",
         "source_commit": git_head(),
         "generator": "web_threejs/scripts/export_scene.py (read-only import of repo modules)",
         "frame": "Rhino world, metres, X east, Y north, Z up; origin = SW site corner = DWG (3059395, 1467738) mm",
@@ -480,7 +477,15 @@ def main():
     os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
     os.makedirs(TEX_DIR, exist_ok=True)
     for src in TEXTURES.values():
-        shutil.copy2(src, os.path.join(TEX_DIR, os.path.basename(src)))
+        dst = os.path.join(TEX_DIR, os.path.basename(src))
+        if not os.path.isfile(src):
+            # _out/ is git-ignored: a fresh clone has no board renders, but the committed copy in
+            # public/textures is still valid.  Skip instead of raising FileNotFoundError.
+            if os.path.isfile(dst):
+                print("  texture            : %s missing, keeping %s" % (os.path.relpath(src, REPO), os.path.relpath(dst, REPO)))
+                continue
+            raise FileNotFoundError("board texture %s is missing and %s has no copy; run r8_board_graphics first" % (src, dst))
+        shutil.copy2(src, dst)
     with open(OUT_JSON, "w", encoding="utf-8") as fh:
         json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
     tri = sum(len(b["tris"]) // 9 for b in data["batches"])

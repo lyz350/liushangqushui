@@ -188,22 +188,8 @@ DISPLAY_BOARDS = {
 DISPLAY_BOARD_RULES = {"reader_d_m": 0.30, "reader_depth_m": 0.60, "reader_w_m": 1.20,
                        "eye_stand_m": 1.60, "eye_seat_m": 1.20, "passage_min_m": 0.90}
 
-# R12（TK-7Q4M-R12，品丞 12-19：不再保留老师三足樽形态）主展柜 / 主礼器方庭。
-# 平面以 C 楼柱廊柱跨为轴：台基东西长 = 一个柱跨 2.60 m，两端正落第 5、6 根柱轴 x 10.40 / 13.00，
-# 柜心 x = 11.70（柱跨中线，SiteParameters.zun_x）。y 居南池缘 6.60 与北墙轨槽南缘 8.28 之间（zun_y = 7.45）。
-# 竖向：玄武岩（砚石）水下台基顶 = 水面 -0.05；青石台座顶 = 水面 +0.10（与东北镜池导览板石座同为出水 0.10）；
-# 暗钢底框 0.05 + 超白玻璃 0.51 + 顶框 0.03，柜顶 -0.66（与浮柜上程柜顶 -0.61 同一层次、略低）。
-# 字段为相对值（m）；绝对坐标由 zun_display.main_showcase_parts() 生成。
-MAIN_SHOWCASE = {
-    "base_l": 2.60, "base_d": 1.00, "base_top_below_water": 0.05,
-    "dais_l": 2.20, "dais_d": 0.76, "dais_top_above_water": 0.10,
-    "case_l": 1.80, "case_d": 0.60, "frame_base_h": 0.05, "glass_h": 0.51, "frame_top_h": 0.03,
-    "frame_w": 0.030, "glass_t": 0.010, "glass_inset": 0.006,
-    "podium_l": 0.72, "podium_d": 0.30, "podium_h": 0.08,
-    # 方尊抽象体（铸青铜）：自内台面起 (高, 半宽) 方截面，足-腰-腹-颈-口
-    "vessel": ((0.00, .095), (.045, .080), (.070, .068), (.150, .104), (.215, .084), (.250, .064), (.340, .118)),
-}
-# A-A 南北剖切站：池心 = 轨道环路对称轴 x 12.30。R12 起与主展柜心（11.70）脱钩，仍切过主展柜与南臂阅读台 1。
+# R13（TK-7Q4M-R13-SYNC）删去独立主展柜（R12 MainShowcase_* 19 件，R10 三足樽之后的定点主展品）：
+# 主池只留 19 只环流浮展柜。A-A 南北剖切站：池心 = 轨道环路对称轴 x 12.30，切过南臂阅读台 1。
 SECTION_AA_X = 12.30
 
 PAVILION_TEMPLATES: Tuple[Tuple[float, float, float, float, float, float], ...] = (
@@ -302,9 +288,6 @@ class SiteParameters:
     showcase_height_z: float = 0.34
     showcase_small: Tuple[float, float] = (.60, .26)
     showcase_large: Tuple[float, float] = (1.04, .38)
-    # R12 主展柜心（字段名沿用 zun_* 以兼容既有接口；已不是三足樽，见 MAIN_SHOWCASE）
-    zun_x: float = 11.70
-    zun_y: float = 7.45
     pool_trench_depth_m: float = 0.00  # 池底平整重做时沿北墙下轨投影加设的轨槽深度
     # R11 L 型支架：滑车/导轨/链轮罩中心相对展柜中心整体下移的垂距（展柜轨迹不变）
     bracket_drop_m: float = 0.72
@@ -1596,8 +1579,6 @@ class GroundElementsModel:
         riser_height_mm = (bridge_to_t2_drop / risers_needed) * 1000.0
 
         cascade_blocked = any(b.ymax > 7.4 and b.xmax > p.pool_length_x for b in boards)
-        cascade_blocked |= (p.zun_x + .5 * MAIN_SHOWCASE["base_l"] > p.pool_length_x
-                            and p.zun_y + .5 * MAIN_SHOWCASE["base_d"] > 7.55)
 
         # 西侧直跑楼梯检查：不得侵入水池 (y >= 6.60) 或明渠 (y <= 2.60)；踏步按 WEST_STAIR_RULES
         rules = WEST_STAIR_RULES

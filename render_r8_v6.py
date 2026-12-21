@@ -334,7 +334,7 @@ def render(params, jobs, tag, samples=96):
 
 
 # R12 校验机位（不进 .3dm 命名视图）：二级观赏台西南上空俯看主池中段，
-# 同框柱跨主展柜、浮柜队列与北檐廊柱列，用来真眼查主展柜与水池序列的协调度。
+# 同框浮柜队列与北檐廊柱列，查水池序列的协调度（R13 起已无独立主展柜）。
 EXTRA_VIEWS = {
     "R12_Pool_MidAerial": ((7.20, 2.60, 3.60), (13.40, 8.90, -1.05), 24.),
 }
@@ -373,8 +373,9 @@ def main():
             job("R8_7_Tier2_LecternS1", "_r8_cmp_lectern_front_stone.png"),
         ]),
         "r10": (default_params(), [
+            # 视图 / 文件名 R10_1_Zun / r10_view1_zun.png 仅为接口兼容保留：R13 起画面是主池中段与浮柜队列。
             job("R10_1_Zun", "r10_view1_zun.png"),
-            job("R12_Pool_MidAerial", "r12_pool_mid_aerial_main_showcase.png"),
+            job("R12_Pool_MidAerial", "r13_pool_mid_aerial.png"),
             job("R10_2_CurvedChannel", "r10_view2_curved.png")]),
         "straight": (default_params(curved_banks=False), [
             job("R10_2_CurvedChannel", "_r10_cmp_straight.png")]),
