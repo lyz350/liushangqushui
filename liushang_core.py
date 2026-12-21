@@ -280,7 +280,7 @@ class SiteParameters:
     rail_wall_y: float = 10.70         # 贴北墙安装
     height_up_m: float = 0.55          # 上轨展柜中心离水面高度
     depth_down_m: float = 0.50         # 下轨沉入水面以下深度
-    arm_length_m: float = 2.05         # 水平支撑臂长 (2.05 => y = 8.65 居中)
+    arm_length_m: float = 2.55         # 水平支撑臂长 (2.55 => y = 8.15，更贴近南侧观众)
     showcase_spacing_m: float = 2.50   # sp
     showcase_speed_mps: float = 0.04   # v (m/s)
     showcase_width_x: float = 0.80

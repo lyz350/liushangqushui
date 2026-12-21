@@ -235,15 +235,19 @@ export function createHud(app: App): SceneModule {
     todSeg.appendChild(b);
   }
   secMode.appendChild(todSeg);
-  const btnTour = button("自动导览漫游", "toggle-tour", () => {
+  const btnTour = button("游客视角漫游", "toggle-tour", () => {
     st.autoTour = !st.autoTour;
     app.emit("autoTour");
-  }, "自动导览 (T)", "hud-btn hud-wide");
+  }, "游客视角漫游环线 (T)", "hud-btn hud-wide");
   const btnXray = button("结构 X-Ray 透视", "toggle-xray", () => {
     st.xray = !st.xray;
     app.emit("xray");
   }, "结构透视 (X)", "hud-btn hud-wide");
-  secMode.append(btnTour, btnXray);
+  const btnPresence = button("有人靠近 · 放慢展柜", "toggle-presence", () => {
+    st.presence = !st.presence;
+    app.emit("presence");
+  }, "有人靠近时展柜减速到 35%，留出观看时间 (P)", "hud-btn hud-wide");
+  secMode.append(btnTour, btnXray, btnPresence);
 
   // section
   const secCut = section("剖切", rbody);
@@ -361,6 +365,7 @@ export function createHud(app: App): SceneModule {
     syncViews();
     setActive(btnTour, st.autoTour);
     setActive(btnXray, st.xray);
+    setActive(btnPresence, st.presence);
     for (const [k, c] of layerBoxes) c.checked = st.layers[k as keyof AppState["layers"]];
     liftBox.checked = st.liftEnabled;
   }
@@ -371,6 +376,7 @@ export function createHud(app: App): SceneModule {
   app.on("viewLabel", syncViews);
   app.on("autoTour", () => setActive(btnTour, st.autoTour));
   app.on("xray", () => setActive(btnXray, st.xray));
+  app.on("presence", () => setActive(btnPresence, st.presence));
   app.on("layers", () => {
     for (const [k, c] of layerBoxes) c.checked = st.layers[k as keyof AppState["layers"]];
   });
@@ -389,6 +395,7 @@ export function createHud(app: App): SceneModule {
     else if (k === "3") todBtns.get("night")?.click();
     else if (k === "x") btnXray.click();
     else if (k === "t") btnTour.click();
+    else if (k === "p") btnPresence.click();
     else if (k === "h") collapseBtn.click();
     else return;
     e.preventDefault();

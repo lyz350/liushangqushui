@@ -191,7 +191,7 @@ core 的桥规格（3.80 × 1.40、中心 y 6.70、桥面 +0.40、西 6 级）�
 | 接口 | 删 `zun_display.py`、`liushang_core.MAIN_SHOWCASE`、`SiteParameters.zun_x / zun_y`（`.gh` / `.ghx` / GH 生成器无引用）；保留命名视图 `R10_1_Zun` 与 `r10_view1_zun.png` 旧名，仅为 Web / 渲染接口兼容，画面为主池中段与浮柜队列 | `liushang_core.py`、`render_r8_v6.py` |
 | 碰撞 | 撤「主展柜台座入浅水」允许规则，任何立在浅水池里的固定件都按碰撞计；`python clash_check.py` 0 报警 | `clash_check.py`、`test_clash_check.py` |
 | 校核 | `r10_checks.json` 撤 `zun` 段与 `track.static_m` 中两项台座净距，其余数值不变 | `r10_checks.py`、`r10_checks.json` |
-| 视线 | A-A 与场景二改望上程浮柜中心 (y 8.65, z −0.80)：阅读台斜顶上方净空 0.296 m；南路 15.5°、一级 25.8°；场景二轮椅 19.5°、站姿 20.6° | `cad/V2_02_剖面AA_1to50.*`、`v2_scene2_offpeak_reading.png` |
+| 视线 | A-A 与场景二改望上程浮柜中心 (y 8.15, z −0.80)：阅读台斜顶上方净空 0.249 m；南路 15.5°、一级 25.8°；场景二轮椅 19.5°、站姿 20.6° | `cad/V2_02_剖面AA_1to50.*`、`v2_scene2_offpeak_reading.png` |
 | 节点 | 节点 07 撤销，删 `v2_node07_zun.pdf`；总图第 7 格为「已撤」说明，编号不复用（是否重排编号待品丞定） | `v2_tectonic_nodes_1to20.png` |
 | Web | `export_scene.py` 去 cup_path 的 `Main_E / Main_W` 绕行点，`meta.task = TK-7Q4M-R13-SYNC`，`_out/` 贴图缺失而 `public/textures/` 已有时跳过拷贝；V7 改称「主池中段浮展」（保留 `id: "zun"` / `R10_1_Zun`）；`npm test` 改验主展柜 0 件、rails 仅导轨链轮 10 件、19 浮柜与直行 cup_path；`verify_playwright.py` 的 HUD 步骤改为拖动两条滑杆并核 `speed = 倍速 × physK` 与 `uSpeed` 联动 | `web_threejs/` |
 | 校验渲染 | `R12_Pool_MidAerial` 机位不变，输出改名 `_out/r13_pool_mid_aerial.png` | `render_r8_v6.py` |

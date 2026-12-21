@@ -115,8 +115,13 @@ export function createShowcases(app: App): SceneModule {
   const order: number[] = Array.from({ length: N }, (_, i) => i);
   const cam = new THREE.Vector3();
 
+  // 展柜自己的时间轴：有人靠近时放慢到 35%，不影响流觞与水面
+  const PRESENCE_SLOW = 0.35;
+  let caseT = app.state.simTime;
+  let prevSim = app.state.simTime;
+
   app.api.showcasePose = (i, out) => {
-    const s = caseS(sd, i, app.state.simTime);
+    const s = caseS(sd, i, caseT);
     const p = samplePoseAtS(sd, s);
     out.set(p.x, p.y, p.z);
     return { phase: p.phase, visible: isVisible(sd, p.z, i), s };
@@ -124,6 +129,13 @@ export function createShowcases(app: App): SceneModule {
 
   return {
     update(f) {
+      const dSim = f.simTime - prevSim;
+      prevSim = f.simTime;
+      if (dSim >= 0 && Math.abs(dSim - f.simDt) < 1e-3) {
+        caseT += f.simDt * (f.state.presence ? PRESENCE_SLOW : 1);
+      } else {
+        caseT = f.simTime;   // 拖动时间轴 / 回绕：直接对齐
+      }
       let visible = 0;
       let litCount = 0;
       const night = f.night;
@@ -132,7 +144,7 @@ export function createShowcases(app: App): SceneModule {
       for (const { indices, instanced, led, xray } of groups) {
         for (let j = 0; j < indices.length; j++) {
           const i = indices[j];
-          const s = caseS(sd, i, f.simTime);
+          const s = caseS(sd, i, caseT);
           const p = samplePoseAtS(sd, s);
           cx[i] = p.x; cy[i] = p.y; cz[i] = p.z;
           const vis = isVisible(sd, p.z, i);

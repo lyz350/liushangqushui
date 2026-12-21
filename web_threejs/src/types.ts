@@ -79,9 +79,9 @@ export interface ShowcaseData {
   turn_radius_m: number; // 0.525
   x_center: number; // 12.30
   z_center: number; // -1.325
-  showcase_y: number; // 8.65
+  showcase_y: number; // 8.15
   rail_wall_y: number; // 10.70
-  arm_length_m: number; // 2.05
+  arm_length_m: number; // 2.55
   speed_mps: number; // 0.04
   grades: ("S" | "M" | "L")[];
   sizes: Record<"S" | "M" | "L", Vec3>;

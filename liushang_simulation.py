@@ -131,8 +131,8 @@ def run_v2_simulation(output_dir: str = _HERE):
         dx, dy = (-0.5, 0.35) if idx in (1, 3, 5) else (0.35, 0.35)
         ax1.text(pt.x + dx, pt.y + dy, f"({idx})", fontsize=8.5, color="#b91c1c", fontweight="bold", zorder=10)
 
-    # 循环展柜运行轴线 (y=8.65) 与 地上/水下展柜
-    ax1.plot([1.0, 23.6], [track.showcase_y, track.showcase_y], color="#d97706", linewidth=1.4, linestyle="-.", zorder=7, label="循环展柜轴线 (y=8.65)")
+    # 循环展柜运行轴线 (y=showcase_y) 与 地上/水下展柜
+    ax1.plot([1.0, 23.6], [track.showcase_y, track.showcase_y], color="#d97706", linewidth=1.4, linestyle="-.", zorder=7, label=f"循环展柜轴线 (y={track.showcase_y:.2f})")
     r10.case_plan(ax1, rec_params, z=8)
 
     # 地面要素：阅读台、亭簇、石桥、西楼梯

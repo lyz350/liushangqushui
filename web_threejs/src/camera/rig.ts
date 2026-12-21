@@ -4,12 +4,10 @@ import * as THREE from "three";
 import type { App, SceneModule, ShowcasePoseOut, FrameContext } from "../app";
 import type { ViewDef } from "../types";
 import { VIEW_PRESETS, resolveView, lensToFov, OVERVIEW, type ViewPreset } from "./views";
+import { VISITOR_TOUR } from "./tour";
 
 const MIN_EYE_Z = -1.15; // keep the follow camera above the water (-1.35)
 const CAPTION_HOLD_S = 5;
-const TOUR_TRAVEL_S = 4;
-const TOUR_DWELL_S = 5;
-const TOUR_FOLLOW_S = 12;
 const FOLLOW_RATE = 2.2; // 1/s exponential damping of the chase offset
 
 const PHASE_ZH: Record<ShowcasePoseOut["phase"], string> = {
@@ -35,15 +33,14 @@ interface Fly {
 
 interface Tour {
   active: boolean;
-  i: number;
-  stage: "travel" | "dwell" | "follow";
-  t: number;
-  eyeCurve: THREE.CatmullRomCurve3 | null;
-  tgtCurve: THREE.CatmullRomCurve3 | null;
-  eye0: THREE.Vector3;
-  tgt0: THREE.Vector3;
-  fov0: number;
-  view: ViewDef | null;
+  /** arc length along the visitor route, m */
+  s: number;
+  /** next stop to dwell at */
+  nextStop: number;
+  /** remaining dwell time at the current stop (0 = walking) */
+  dwellT: number;
+  /** smoothed look-at point */
+  look: THREE.Vector3;
 }
 
 export function createCameraRig(app: App): SceneModule {
@@ -242,61 +239,81 @@ export function createCameraRig(app: App): SceneModule {
     }
   }
 
-  // ---- tour -----------------------------------------------------------
+  // ---- visitor walk tour (R15) ------------------------------------------
+  const W = VISITOR_TOUR;
+  const walkPts = W.points.map((p) => new THREE.Vector3(p[0], p[1], p[2]));
+  const walkCum: number[] = [0];
+  for (let i = 1; i < walkPts.length; i++) {
+    walkCum.push(walkCum[i - 1] + walkPts[i].distanceTo(walkPts[i - 1]));
+  }
+  const walkLen = walkCum[walkCum.length - 1];
+
+  // resolve each stop to an arc length, searching forward so a stop on a revisited
+  // part of the route (bridge deck, tiers) attaches to the right pass
+  const stopS: number[] = [];
+  {
+    let from = 0;
+    for (const st of W.stops) {
+      let best = from;
+      let bestD = Infinity;
+      for (let i = 0; i + 1 < walkPts.length; i++) {
+        const a = walkPts[i];
+        const bb = walkPts[i + 1];
+        const ax = bb.x - a.x;
+        const ay = bb.y - a.y;
+        const len2 = ax * ax + ay * ay;
+        let t = len2 > 1e-9 ? ((st.at[0] - a.x) * ax + (st.at[1] - a.y) * ay) / len2 : 0;
+        t = Math.max(0, Math.min(1, t));
+        const sCand = walkCum[i] + t * (walkCum[i + 1] - walkCum[i]);
+        if (sCand < from) continue;
+        const px = a.x + ax * t - st.at[0];
+        const py = a.y + ay * t - st.at[1];
+        const d = px * px + py * py;
+        if (d < bestD) {
+          bestD = d;
+          best = sCand;
+        }
+      }
+      stopS.push(best);
+      from = best + 0.5;
+    }
+  }
+
+  const walkTmp = new THREE.Vector3();
+  function walkPos(sArc: number, out: THREE.Vector3): THREE.Vector3 {
+    const ss = Math.max(0, Math.min(walkLen, sArc));
+    let i = 0;
+    while (i + 2 < walkCum.length && walkCum[i + 1] < ss) i++;
+    const a = walkPts[i];
+    const b = walkPts[i + 1];
+    const seg = Math.max(1e-6, walkCum[i + 1] - walkCum[i]);
+    return out.lerpVectors(a, b, (ss - walkCum[i]) / seg);
+  }
+
   const tour: Tour = {
     active: false,
-    i: 0,
-    stage: "travel",
-    t: 0,
-    eyeCurve: null,
-    tgtCurve: null,
-    eye0: new THREE.Vector3(),
-    tgt0: new THREE.Vector3(),
-    fov0: 50,
-    view: null,
+    s: 0,
+    nextStop: 0,
+    dwellT: 0,
+    look: new THREE.Vector3(),
   };
-  const tmpA = new THREE.Vector3();
-  const tmpB = new THREE.Vector3();
-
-  function makePath(a: THREE.Vector3, b: THREE.Vector3, lift: number): THREE.CatmullRomCurve3 | null {
-    if (a.distanceTo(b) < 0.05) return null;
-    const mid = a.clone().lerp(b, 0.5);
-    mid.z += lift;
-    return new THREE.CatmullRomCurve3([a.clone(), mid, b.clone()], false, "centripetal");
-  }
-
-  function beginTourStep() {
-    const p = VIEW_PRESETS[tour.i];
-    tour.t = 0;
-    setLabel(p.label);
-    showCaption(p.caption, TOUR_TRAVEL_S + TOUR_DWELL_S - 0.5);
-    const view = resolveView(app.data, p);
-    if (!view) {
-      tour.stage = "follow";
-      tour.view = null;
-      startFollow(undefined, false);
-      showCaption(p.caption, TOUR_FOLLOW_S - 0.5);
-      return;
-    }
-    tour.stage = "travel";
-    tour.view = view;
-    tour.eye0.copy(camera.position);
-    tour.tgt0.copy(controls.target);
-    tour.fov0 = camera.fov;
-    tmpA.set(...view.eye);
-    tmpB.set(...view.target);
-    const dist = tour.eye0.distanceTo(tmpA);
-    tour.eyeCurve = makePath(tour.eye0, tmpA, Math.min(4, 0.4 + dist * 0.15));
-    tour.tgtCurve = makePath(tour.tgt0, tmpB, 0);
-  }
 
   function startTour() {
     if (tour.active) return;
     endFly();
     stopFollow();
     tour.active = true;
-    tour.i = 0;
-    beginTourStep();
+    tour.s = 0;
+    tour.nextStop = 0;
+    tour.dwellT = 0;
+    setFov(lensToFov(W.lensMm));
+    walkPos(0, camera.position);
+    camera.position.z += W.eyeHeight;
+    walkPos(W.lookAhead, tour.look);
+    tour.look.z += W.eyeHeight;
+    controls.target.copy(tour.look);
+    setLabel("游客视角漫游");
+    showCaption(W.caption, 4.5);
   }
 
   function stopTour(notify: boolean) {
@@ -311,54 +328,38 @@ export function createCameraRig(app: App): SceneModule {
 
   function updateTour(dt: number) {
     if (!tour.active) return;
-    tour.t += dt;
-    const view = tour.view;
-    if (tour.stage === "follow") {
-      if (tour.t >= TOUR_FOLLOW_S) {
-        stopFollow();
-        tour.i = (tour.i + 1) % VIEW_PRESETS.length;
-        beginTourStep();
+    if (tour.dwellT > 0) {
+      tour.dwellT -= dt;
+    } else {
+      tour.s += W.speed * dt;
+      while (tour.nextStop < W.stops.length && tour.s >= stopS[tour.nextStop]) {
+        tour.s = stopS[tour.nextStop];
+        const st = W.stops[tour.nextStop];
+        tour.dwellT = st.dwell;
+        tour.nextStop++;
+        setLabel(st.label);
+        showCaption(st.caption, st.dwell + 0.4);
+        break;
       }
-      return;
-    }
-    if (!view) return;
-    const eyeEnd = tmpA.set(...view.eye);
-    const tgtEnd = tmpB.set(...view.target);
-    const fovEnd = lensToFov(view.lens_mm);
-    if (tour.stage === "travel") {
-      const u = Math.min(1, tour.t / TOUR_TRAVEL_S);
-      const e = ease(u);
-      if (tour.eyeCurve) tour.eyeCurve.getPoint(e, camera.position);
-      else camera.position.lerpVectors(tour.eye0, eyeEnd, e);
-      if (tour.tgtCurve) tour.tgtCurve.getPoint(e, controls.target);
-      else controls.target.lerpVectors(tour.tgt0, tgtEnd, e);
-      setFov(tour.fov0 + (fovEnd - tour.fov0) * e);
-      if (u >= 1) {
-        tour.stage = "dwell";
-        tour.t = 0;
+      if (tour.dwellT <= 0 && tour.s >= walkLen) {
+        stopTour(true);
+        return;
       }
-      return;
     }
-    // dwell: slow orbit (~6 deg about the target) plus a 4 % dolly-in
-    const u = Math.min(1, tour.t / TOUR_DWELL_S);
-    const e = ease(u);
-    const ang = 0.105 * e;
-    const scale = 1 - 0.04 * e;
-    const dx = eyeEnd.x - tgtEnd.x;
-    const dy = eyeEnd.y - tgtEnd.y;
-    const cs = Math.cos(ang);
-    const sn = Math.sin(ang);
-    camera.position.set(
-      tgtEnd.x + (dx * cs - dy * sn) * scale,
-      tgtEnd.y + (dx * sn + dy * cs) * scale,
-      tgtEnd.z + (eyeEnd.z - tgtEnd.z) * scale,
-    );
-    controls.target.copy(tgtEnd);
-    setFov(fovEnd);
-    if (u >= 1) {
-      tour.i = (tour.i + 1) % VIEW_PRESETS.length;
-      beginTourStep();
+    // eye on the route at walking height
+    walkPos(tour.s, camera.position);
+    camera.position.z += W.eyeHeight;
+    // look target: the stop's subject while dwelling, otherwise a point ahead
+    if (tour.dwellT > 0 && tour.nextStop > 0) {
+      const st = W.stops[tour.nextStop - 1];
+      walkTmp.set(st.target[0], st.target[1], st.target[2]);
+    } else {
+      walkPos(tour.s + W.lookAhead, walkTmp);
+      walkTmp.z += W.eyeHeight;
     }
+    const k = 1 - Math.exp(-dt * W.lookRate);
+    tour.look.lerp(walkTmp, k);
+    controls.target.copy(tour.look);
   }
 
   // ---- public API -----------------------------------------------------

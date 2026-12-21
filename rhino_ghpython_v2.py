@@ -12,7 +12,7 @@ rhino_ghpython_v2.py - Rhino 8 Grasshopper (Python 3 / CPython) 6 层联动组�
    - RailLength (float, 默认 22.80): 展柜环路水平长度 Lrail (m)
    - HeightUp (float, 默认 0.55): 上轨露头高度 h_up (m)
    - DepthDown (float, 默认 0.50): 下轨沉水深度 h_dn (m)
-   - ArmLength (float, 默认 2.05): 水平支撑臂长 L_arm (m, 2.05 居中)
+   - ArmLength (float, 默认 2.55): 水平支撑臂长 L_arm (m, 2.55 => y = 8.15)
    - ShowcaseSpacing (float, 默认 2.50): 展柜间距 sp (m)
    - ShowcaseSpeed (float, 默认 0.04): 展柜运行线速度 v (m/s)
    - BridgeCenterX (float, 默认 31.60): 东入口石桥中心 X (m, 净跨 2.8m)
@@ -77,7 +77,7 @@ params = SiteParameters(
     rail_length_m=float(_get_port("RailLength", 22.80)),
     height_up_m=float(_get_port("HeightUp", 0.55)),
     depth_down_m=float(_get_port("DepthDown", 0.50)),
-    arm_length_m=float(_get_port("ArmLength", 2.05)),
+    arm_length_m=float(_get_port("ArmLength", 2.55)),
     showcase_spacing_m=float(_get_port("ShowcaseSpacing", 2.50)),
     showcase_speed_mps=float(_get_port("ShowcaseSpeed", 0.04)),
     bridge_center_x=float(_get_port("BridgeCenterX", 31.60)),

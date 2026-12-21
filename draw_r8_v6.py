@@ -183,7 +183,7 @@ def masterplan(path):
             % (100 * bm["look_up_stand_emergence"]["visible"], 100 * bm["look_up_stand_nappe_2+basin_3"]["visible"]),
             fontsize=7.5, color=GREEN, ha="right", bbox=dict(fc="white", ec=GREEN, lw=0.5, alpha=0.9))
     # bridge view fan
-    for tx, ty in ((26.0, 8.55), (28.8, 8.55), (31.6, 8.55), (23.7, 8.65)):
+    for tx, ty in ((26.0, 8.55), (28.8, 8.55), (31.6, 8.55), (23.7, 8.15)):
         ax.plot([31.6, tx], [6.7, ty], color="#16a085", lw=0.7, ls=":")
     # dims / passages
     gd = m["boards"]["guide"]
@@ -389,7 +389,7 @@ def inset_theme(ax, p):
     e_s, e_c = th.eye(False), th.eye(True)
     for (ey, ez), c, lab in (((e_s[1], e_s[2]), GREEN, "站姿 1.60"), ((e_c[1], e_c[2]), RED, "坐姿 1.20")):
         ax.plot(ey, ez, "o", color=c, ms=4)
-        ax.plot([ey, 8.65], [ez, -0.80], color=c, lw=0.9)
+        ax.plot([ey, 8.15], [ez, -0.80], color=c, lw=0.9)
         ax.text(ey - 0.08, ez, lab, fontsize=6.5, color=c, ha="right", va="center")
     ax.set_title("③ 主题板剖面（南→北，x=%.2f）：站姿越过 1.30 板顶见浮觞出水；坐姿被挡" % th.cx, fontsize=9, loc="left")
     ax.set_xlim(4.0, 9.8)

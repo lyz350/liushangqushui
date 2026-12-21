@@ -131,7 +131,7 @@ void main(){
   }
   if (uBand > 0.5){
     float bm = smoothstep(1.4, 2.4, vWorld.x) * (1.0 - smoothstep(22.2, 23.2, vWorld.x));
-    float by = exp(-pow((vWorld.y - 8.65 - n.y * 0.6) / 0.34, 2.0));
+    float by = exp(-pow((vWorld.y - 8.15 - n.y * 0.6) / 0.34, 2.0));
     float rip = 0.8 + 0.4 * vnoise(vWorld.xy * vec2(0.9, 2.5) + uTime * 0.15);
     float b = by * bm * rip * uNight;
     add += vec3(1.0, 0.62, 0.28) * b * 0.45;

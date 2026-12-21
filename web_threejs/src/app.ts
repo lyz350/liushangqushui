@@ -46,6 +46,8 @@ export interface AppState {
   layers: Record<LayerKey, boolean>;
   liftEnabled: boolean;
   autoTour: boolean;
+  /** 有人靠近：展柜运动放慢到 35% */
+  presence: boolean;
   /** current camera description shown in telemetry */
   viewLabel: string;
 }

@@ -95,8 +95,8 @@ def test_showcase_track_kinematics_and_submergence_detection():
     base_params = SiteParameters(pool_trench_depth_m=0.0)
     track = ShowcaseTrackModel(base_params)
 
-    # L_arm = 2.05m 时展柜中心正好落在水池中线 y=8.65m
-    assert track.showcase_y == pytest.approx(8.65)
+    # L_arm = 2.55m => 展柜中心 y = 10.70 - 2.55 = 8.15m（更贴近南侧观众）
+    assert track.showcase_y == pytest.approx(8.15)
     kin_base = track.evaluate_kinematics(v_pool_water_mps=0.098)
     assert kin_base["submergence_feasible"] is False
     assert kin_base["submergence_depth_deficit_m"] > 0.50
@@ -281,7 +281,7 @@ def test_board_top_and_south_sightline_clearance():
         assert max(board.xmax - board.xmin, board.ymax - board.ymin) == pytest.approx(1.60)
     metrics = ground.evaluate_elements(22.0)
     assert metrics["south_sightline_clear"] is True
-    assert metrics["south_sightline_at_board_z_m"] == pytest.approx(1.60 - 2.40 * 2.60 / 8.65, abs=1e-4)
+    assert metrics["south_sightline_at_board_z_m"] == pytest.approx(1.60 - 2.40 * 2.60 / 8.15, abs=1e-4)
     assert metrics["south_sightline_clearance_m"] > 0.12
     tall_boards = GroundElementsModel(SiteParameters(board_height_m=1.90, lectern_scheme="boards"))
     assert tall_boards.evaluate_elements(22.0)["south_sightline_clear"] is False

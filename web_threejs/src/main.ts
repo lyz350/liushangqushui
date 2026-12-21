@@ -62,6 +62,7 @@ async function boot(): Promise<void> {
     layers: Object.fromEntries(LAYER_KEYS.map((k) => [k, true])) as Record<LayerKey, boolean>,
     liftEnabled: true,
     autoTour: false,
+    presence: false,
     viewLabel: "鸟瞰全景",
   };
 

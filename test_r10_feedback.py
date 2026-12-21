@@ -259,7 +259,7 @@ def test_v4_from_tier1_sees_each_sheet_lip_basin_and_emergence(solids):
             assert counts["in_frame"] == counts["total"]
             assert counts["visible"] > counts["total"]/2
     assert samples["waterline"]["visible"] == 1 and samples["emergence"]["visible"] > 0
-    assert report["crossing_xyz_m"] == pytest.approx((23.6994044, 8.65, -1.35))
+    assert report["crossing_xyz_m"] == pytest.approx((23.6994044, 8.15, -1.35))
     assert report["samples"] == json.loads(Path("_out/r8_metrics_v6.json").read_text("utf8"))["v4"]["samples"]
     scene = json.loads(Path(WEB).read_text("utf8"))
     assert scene["views"][3] == dict(name=name, eye=list(eye), target=list(target), lens_mm=lens)
@@ -475,8 +475,8 @@ def test_scene_sightlines_match_the_section_and_the_actual_north_rail():
     outlines = south_lectern_cut(board, core.SECTION_AA_X)
     vertices = [pt for loop in outlines for pt in loop]
     # Sightline to the upper-run showcase centre clears the desk's sloping shoulder (A-A stays at x 12.30).
-    # R13: no main showcase, so the A-A section / scene 2 aim at the upper-run case (y 8.65, z -0.80).
+    # R13: no main showcase, so the A-A section / scene 2 aim at the upper-run case (y 8.15, z -0.80).
     tr = core.ShowcaseTrackModel(P)
     y_t, z_t = tr.showcase_y, P.pool_water_z + P.height_up_m
     clearance = min(1.60 + (z_t-1.60)*y/y_t - z for y, z in vertices)
-    assert .28 < clearance < .31   # R12 main-showcase exhibit centre -0.95: 0.12 m
+    assert .24 < clearance < .26   # R14 臂长 2.55→ y=8.15 后净空 0.249 m（R13 为 0.296）
