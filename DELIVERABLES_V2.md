@@ -114,7 +114,7 @@ core 的桥规格（3.80 × 1.40、中心 y 6.70、桥面 +0.40、西 6 级）�
 
 ## 5. R9 评图深化（TK-7Q4M-R9）
 
-先看 `v2_tectonic_nodes_1to20.png`。放大原图如下，节点 01 为 420 × 210 mm，02–08 为 360 × 160 mm，实际大小打印，A1 嵌图和 PPT 为缩印。CAD 仍按西南局部原点，平面与剖面在同一张图中上下排布，模型空间单位 mm。
+先看 `v2_tectonic_nodes_1to20.png`。放大原图如下，节点 01 为 420 × 210 mm，02–06、08 为 360 × 160 mm（07 于 R13 撤销），实际大小打印，A1 嵌图和 PPT 为缩印。CAD 仍按西南局部原点，平面与剖面在同一张图中上下排布，模型空间单位 mm。
 
 | 节点 | 原比例 PDF | 局部 CAD 与预览 | 数据 |
 |---|---|---|---|
@@ -143,7 +143,7 @@ core 的桥规格（3.80 × 1.40、中心 y 6.70、桥面 +0.40、西 6 级）�
 
 | 反馈 | 现行做法与验收 | 对应产物 |
 |---|---|---|
-| 展品尺度 | 19 座等中心距轨道柜，5 S 图纸、10 M 单体、4 L 群体。另加一座定点主展品（R10 为三足樽，中心 (12.30, 7.45)；R12 起改为柱跨主展柜，中心 (11.70, 7.45)，见 §7）。最高柜余 30 mm，3 m 窗口仍停留 75 s | [轨道](v2_node01_track.pdf)、[主展柜](v2_node07_zun.pdf)、A-A、`r10_checks.json` |
+| 展品尺度 | 19 座等中心距轨道柜，5 S 图纸、10 M 单体、4 L 群体。R10–R12 曾另加一座定点主展品（R10 三足樽、R12 柱跨主展柜），R13 已删去，见 §8。最高柜余 30 mm，3 m 窗口仍停留 75 s | [轨道](v2_node01_track.pdf)、A-A、`r10_checks.json` |
 | 曲岸 A | 七矶交错伸出 0.82 m，净宽 1.18 m，深色曲带宽 160 mm。额定渠首抬 20.74 mm，缘石余 29.26 mm。桩号可见 68.55 m，占 83.95%。关 `curved_banks` 得直渠 | `channel_banks.py`、`water_detail.py`、`_out/…_opt_straight.3dm`、[总平](v2_masterplan_and_sections.png) |
 | 水面闪烁 | 实挖三池、单设池底，镜池和衬板边界退让，导轨避开衬板。基础和详细 3dm、四个对照及 Web 回读核同向异材质可见共面面积 >0.01 m² | `zfight_check.py`、[堰与池底](v2_node02_weir.pdf) |
 | 护栏 | 桥面与踏步前缘线至寻杖顶竖量 1.10 m，栏底 100 mm 连续封实，最大净缝约 85.7 mm。按本处落差满足三项高度数值，**用地归类和防攀构造待报审核定** | [节点 03](v2_node03_arch.pdf)、[条文核对](TECTONICS_AND_A1_BOARDS_V2.md#石栏逐条核对)、`_out/r8_metrics_v6.json` |
@@ -165,7 +165,9 @@ core 的桥规格（3.80 × 1.40、中心 y 6.70、桥面 +0.40、西 6 级）�
 
 ## 7. R12 主展柜与 R11 收口
 
-2026-12-19 · TK-7Q4M-R12。品丞审图后认为三足樽与全场直线折面、R11 暗框方盒语言割裂，明确可不保留老师原形态。设计见[设计说明 §3.1](DESIGN_V2_流觞曲水.md)，构造见[节点 07](v2_node07_zun.pdf)。
+> **R13 注**：本节主展柜相关条目（主展柜、视线、新校验渲染、接口兼容）已被 §8 取代，仅作历史记录；`zun_display.py`、`v2_node07_zun.pdf`、`r10_checks.json → zun` 均已删除。滑车北净距与原生 GH 两项仍有效。
+
+2026-12-19 · TK-7Q4M-R12。品丞审图后认为三足樽与全场直线折面、R11 暗框方盒语言割裂，明确可不保留老师原形态。设计见[设计说明 §3.1](DESIGN_V2_流觞曲水.md)，构造原见节点 07（R13 已撤）。
 
 | 项 | 现行做法与验收 | 对应产物 |
 |---|---|---|
@@ -178,3 +180,21 @@ core 的桥规格（3.80 × 1.40、中心 y 6.70、桥面 +0.40、西 6 级）�
 
 - 接口兼容：`zun_display.zun_parts()`、`SiteParameters.zun_x / zun_y`、命名视图 `R10_1_Zun`、`r10_view1_zun.png`、`v2_node07_zun.pdf` 沿用旧名，内容均为主展柜；部件统一为 `MainShowcase_*`。
 - 沙盒条件：无真 Shapely，`r10_checks.py`、`zfight_check.py` 与 pytest 用 `~/work/_jian_tools/shim` 凸片替身运行，已知替身缺 `buffer / covers` 的用例记为失败而非通过。`draw_axonometric.py` 依赖 Windows 字体、`run_gh_build.ps1` 依赖 Rhino 8、GPU Playwright 依赖 Windows，均待宿主机补跑。
+
+## 8. R13 删去独立主展柜（同步）
+
+2026-12-21 · TK-7Q4M-R13-SYNC。队友在 GitHub 仓库 `fb02d2d` 直接从 `liushang_qushui_v2.3dm`（158 → 139）、`liushang_qushui_v2_detailed.3dm`（1247 → 1228）与 `web_threejs/public/scene_data.json`（`batches` 88 → 82，`object_counts.rails` 29 → 10）删去了全部 19 个 `MainShowcase_*` 部件，并把 Web 左下角改为「演示倍速」`speed-slider`（1×–40×，默认 15×）与「环境噪声」`noise-slider`（40–75 dB，默认 65 dB，`physK` 0.85–1.15 联动水声、泵流量、池水 / 渠道流速、水面 `uSpeed` 与展柜速度）。本轮把源码、出图、测试与文档同步过来。
+
+| 项 | 现行做法与验收 | 对应产物 |
+|---|---|---|
+| 模型 | 不再生成 `MainShowcase_*` / `Zun_*`；源码重出基础模型 139、深化模型 1228 个对象，与队友删减版对象名、顺序、包围盒、图层与命名视图逐项一致 | `export_rhino_3dm.py`、`detailed_3d_model.py`、两份 `.3dm` |
+| 接口 | 删 `zun_display.py`、`liushang_core.MAIN_SHOWCASE`、`SiteParameters.zun_x / zun_y`（`.gh` / `.ghx` / GH 生成器无引用）；保留命名视图 `R10_1_Zun` 与 `r10_view1_zun.png` 旧名，仅为 Web / 渲染接口兼容，画面为主池中段与浮柜队列 | `liushang_core.py`、`render_r8_v6.py` |
+| 碰撞 | 撤「主展柜台座入浅水」允许规则，任何立在浅水池里的固定件都按碰撞计；`python clash_check.py` 0 报警 | `clash_check.py`、`test_clash_check.py` |
+| 校核 | `r10_checks.json` 撤 `zun` 段与 `track.static_m` 中两项台座净距，其余数值不变 | `r10_checks.py`、`r10_checks.json` |
+| 视线 | A-A 与场景二改望上程浮柜中心 (y 8.65, z −0.80)：阅读台斜顶上方净空 0.296 m；南路 15.5°、一级 25.8°；场景二轮椅 19.5°、站姿 20.6° | `cad/V2_02_剖面AA_1to50.*`、`v2_scene2_offpeak_reading.png` |
+| 节点 | 节点 07 撤销，删 `v2_node07_zun.pdf`；总图第 7 格为「已撤」说明，编号不复用（是否重排编号待品丞定） | `v2_tectonic_nodes_1to20.png` |
+| Web | `export_scene.py` 去 cup_path 的 `Main_E / Main_W` 绕行点，`meta.task = TK-7Q4M-R13-SYNC`，`_out/` 贴图缺失而 `public/textures/` 已有时跳过拷贝；V7 改称「主池中段浮展」（保留 `id: "zun"` / `R10_1_Zun`）；`npm test` 改验主展柜 0 件、rails 仅导轨链轮 10 件、19 浮柜与直行 cup_path；`verify_playwright.py` 的 HUD 步骤改为拖动两条滑杆并核 `speed = 倍速 × physK` 与 `uSpeed` 联动 | `web_threejs/` |
+| 校验渲染 | `R12_Pool_MidAerial` 机位不变，输出改名 `_out/r13_pool_mid_aerial.png` | `render_r8_v6.py` |
+
+- 队友的 `hud.ts`、`hud.css`、`app.ts`、`water.ts`、`main.ts`、`rig.ts` 未改动。HUD 标题仍为 `V2·R12`（在 `hud.ts` 内，按约定不动）。
+- 沙盒内轴测图 `v2_axonometric_exploded.png` 用 Noto Sans CJK 重出（脚本写死 Windows 雅黑路径，沙盒用仓库外包装脚本替换字体）；雅黑版、`run_gh_build.ps1`、真 Shapely 全量 pytest、`zfight_check.py` 与 Playwright `--gpu` 待 Windows 补跑。
