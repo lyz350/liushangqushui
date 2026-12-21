@@ -35,8 +35,6 @@
       "Cascade_Weir_Seat_3": 0.46,
       "Cascade_Weir_StainlessLip_3": 0.3424,
       "DN250": 0.357,
-      "MainShowcase_Plinth_Basalt": 0.50596,
-      "MainShowcase_Plinth_Dais": 0.65391,
       "Pool_Bottom_Shallow_-1.50m": 0.15,
       "Pool_North_Rail_Trench_-2.76m": 0.11,
       "ServiceDeck": 0.3,
@@ -112,117 +110,6 @@
       24.22,
       10.63,
       -0.61
-    ]
-  },
-  "zun": {
-    "no_main_showcase": {
-      "stand": 0.14,
-      "seat": 0.114,
-      "child": 0.114
-    },
-    "candidates": [
-      {
-        "tag": "column_bay",
-        "x": 11.7,
-        "base_south_edge_m": 0.35,
-        "case_south_edge_m": 0.55,
-        "base_to_trench_m": 0.33,
-        "base_to_moving_envelope_m": 0.48,
-        "case_to_moving_envelope_m": 0.68,
-        "base_west_end_x": 10.4,
-        "base_east_end_x": 13.0,
-        "base_bottom_z": -1.5,
-        "top_z": -0.66,
-        "dais_above_water_m": 0.1,
-        "cascade_clear": true,
-        "bridge": {
-          "stand": 0.14,
-          "seat": 0.114,
-          "child": 0.114
-        },
-        "bridge_min_delta": 0.0,
-        "bridge_groups": 63,
-        "bridge_no_loss": true,
-        "road": {
-          "rays_clear_pct": 100.0,
-          "eye": [
-            11.7,
-            0.0,
-            1.6
-          ],
-          "plan_distance_m": 7.45,
-          "distance_m": 7.874,
-          "angle_deg": 18.9
-        },
-        "tier1": {
-          "rays_clear_pct": 66.7,
-          "eye": [
-            11.7,
-            5.75,
-            0.6
-          ],
-          "plan_distance_m": 1.7,
-          "distance_m": 2.301,
-          "angle_deg": 42.4
-        },
-        "upper_run_occluded_span_m": {
-          "road_all": 0.0,
-          "road_opaque": 0.0,
-          "tier1_stand_opaque": 0.0,
-          "tier1_seat_opaque": 0.0
-        }
-      },
-      {
-        "tag": "pool_axis",
-        "x": 12.3,
-        "base_south_edge_m": 0.35,
-        "case_south_edge_m": 0.55,
-        "base_to_trench_m": 0.33,
-        "base_to_moving_envelope_m": 0.48,
-        "case_to_moving_envelope_m": 0.68,
-        "base_west_end_x": 11.0,
-        "base_east_end_x": 13.6,
-        "base_bottom_z": -1.5,
-        "top_z": -0.66,
-        "dais_above_water_m": 0.1,
-        "cascade_clear": true,
-        "bridge": {
-          "stand": 0.14,
-          "seat": 0.114,
-          "child": 0.114
-        },
-        "bridge_min_delta": 0.0,
-        "bridge_groups": 63,
-        "bridge_no_loss": true,
-        "road": {
-          "rays_clear_pct": 100.0,
-          "eye": [
-            12.3,
-            0.0,
-            1.6
-          ],
-          "plan_distance_m": 7.45,
-          "distance_m": 7.874,
-          "angle_deg": 18.9
-        },
-        "tier1": {
-          "rays_clear_pct": 66.7,
-          "eye": [
-            12.3,
-            5.75,
-            0.6
-          ],
-          "plan_distance_m": 1.7,
-          "distance_m": 2.301,
-          "angle_deg": 42.4
-        },
-        "upper_run_occluded_span_m": {
-          "road_all": 0.0,
-          "road_opaque": 0.0,
-          "tier1_stand_opaque": 0.0,
-          "tier1_seat_opaque": 0.0
-        }
-      }
     ]
   },
   "operation": [
