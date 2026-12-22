@@ -89,7 +89,6 @@ def draw_plan(M: Model) -> Sheet:
         sh.hatch(pts, "A-ELEM", 35 if name.startswith("Bank_Rock") else 156)
     for _, (xa, xb, ya, yb, *_) in curbs(p):
         sh.rect(m(xa), m(ya), m(xb), m(yb), "A-PROJ")
-    sh.poly([mp((q.x, q.y)) for q in M.water.plan_axis()], "A-WATER", lineweight=50)
     sh.text("三级区 78.68 m2 / 七矶 +0.05 / 最窄 1180 / 深色带 160", m(14.5), m(.28), 2.1, "A-WATER", ML)
     sh.poly([mp((q.x, q.y)) for q in M.water.get_hidden_return_polyline()], "A-HIDDEN")
     for i, k in enumerate(keys):
@@ -175,8 +174,6 @@ def draw_plan(M: Model) -> Sheet:
     sh.poly([mp((eb - 0.3, br.ymax + 0.2)), mp((p.site_length_x + 0.3, br.ymax + 0.2)),
              mp((p.site_length_x + 0.3, p.colonnade_face_y + 0.3)), mp((eb - 0.3, p.colonnade_face_y + 0.3))],
             "A-NOTE", closed=True)
-    sh.text("待定：檐廊→石桥东端衔接（镜池占东边缘带北端；东端踏步越界）",
-            m(p.pool_length_x), m(p.site_depth_y + 1.6), 2.3, "A-NOTE", ML)
 
     _plan_dims(sh, M)
     _plan_elevs(sh, M)
@@ -185,12 +182,29 @@ def draw_plan(M: Model) -> Sheet:
                     "B", (0.0, 1.0))
     sh.section_mark(mp((p.pool_length_x - 2.0, p.bridge_center_y)), mp((p.site_length_x + 1.2, p.bridge_center_y)),
                     "C", (0.0, -1.0))
-    sh.north_arrow(m(p.site_length_x + 3.5), m(p.site_depth_y + 2.5))
     sh.scale_bar(0, m(-6.8), 5)
     sh.title(0, m(-5.2), "V2-A 总平面图（流觞曲水）")
     sh.text(f"局部原点(0,0)=场地西南角=ABCD楼.dwg ({WORLD_ORIGIN_MM[0]:.0f}, {WORLD_ORIGIN_MM[1]:.0f}) mm；"
             "尺寸单位 mm，标高单位 m（±0.000 = 第三级明渠水面）", m(12.0), m(-6.6), 2.2,
             align=ML)
+    # 主要材料与做法（材质标注，交付要求「标注…材质」）
+    mat_notes = [
+        '① 台阶 / 池底：烧面芝麻灰花岗岩（踏面防滑 R10）；主池底 30 厚烧面深灰玄武岩板',
+        '② 北侧檐廊：既有浅灰清水混凝土柱，青石压顶；北墙轨槽 316L 不锈钢防水内衬槽',
+        '③ 环流展柜（19 台）：RAL 7016 深灰窄铝框 + 8+1.52PVB+8 超白夹胶玻璃，顶藏 3000K 灯条',
+        '④ 轨槽导轨：316L 拉丝不锈钢双导轨 + 双排重型滚子链条；L 型支架 36×60 水平臂 / 36×80 立臂',
+        '⑤ 三道堰：福鼎黑青石压顶 + 6 mm 316L 不锈钢堰唇（可拆齿板，齿宽 50 / 节距 100）',
+        '⑥ 南臂曲岸：青石圆头矶（顶 +0.05）+ 青石渠底 + 160 mm 深色石带',
+        '⑦ 西南遮挡亭簇：80×80 深灰方钢柱 + 双曲轻壳（肋间玻璃采光）；亭1 地面 20 厚户外重组竹 10 块',
+        '⑧ 竹简阅读台（3 座）：30° 后仰黑色哑光花岗岩斜台 + 20 片竹简 + 316L 折边',
+        '⑨ 东石拱桥：烧面芝麻灰条石 8 块 + 花岗岩栏板（高 1100）',
+        '⑩ 东北镜池：墨石池底 + 青石压顶；导览板青石座 1400×300×180',
+        '11. 水池壁 / 挡墙：抗渗混凝土 + 1.5 mm 聚氨酯防水 + 30 mm 烧面玄武岩饰面（水下）',
+        '12. 栏杆 / 扶手：316L 不锈钢立柱 + 木扶手；玻璃栏板仅用于亭簇肋间采光',
+    ]
+    sh.text("主要材料与做法", m(37.76), m(7.6), 2.6, "A-TEXT", align=ML)
+    for k, t in enumerate(mat_notes):
+        sh.text(t, m(37.76), m(7.06 - k * 0.33), 2.0, "A-TEXT", align=ML)
     return sh
 
 

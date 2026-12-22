@@ -382,10 +382,10 @@ def test_plane_checker_area_orientation_and_union():
 def test_models_and_web_export_content():
     model = rhino3dm.File3dm.Read("liushang_qushui_v2_detailed.3dm")
     objects = {o.Attributes.Name: o for o in model.Objects}
-    assert len(model.Objects) == 1228
+    assert len(model.Objects) == 1227
     assert not any(name.startswith(("MainShowcase_", "Zun_")) for name in objects)
     base = rhino3dm.File3dm.Read("liushang_qushui_v2.3dm")
-    assert len(base.Objects) == 139
+    assert len(base.Objects) == 138
     assert not any((o.Attributes.Name or "").startswith(("MainShowcase_", "Zun_")) for o in base.Objects)
     for i, z in enumerate((-.15, -.65, -1.15), 1):
         assert objects["Cascade_Bed_%d" % i].Geometry.GetBoundingBox().Max.Z == pytest.approx(z)

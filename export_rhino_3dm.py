@@ -141,16 +141,8 @@ def export_liushang_3dm(
         brep = _make_box_brep(cx, cx + 0.45, params.colonnade_face_y, params.colonnade_face_y + 0.45, 0.0, 3.6)
         model.Objects.AddBrep(brep, attr)
 
-    # L2: 实体水体（明渠南臂/东臂、跌水梯级水池、主水池）+ 流线 + 三道带挡墙堰口 + 隐藏暗道
-    wps = water.get_waypoints()
-    attr_vis = rhino3dm.ObjectAttributes()
-    attr_vis.LayerIndex = layers["L2_Visible_Water_Loop"]
-    attr_vis.Name = "Water_Loop_Visible_P1_to_P5"
-    model.Objects.AddPolyline(
-        rhino3dm.Polyline([rhino3dm.Point3d(q.x, q.y, q.z) for q in water.plan_axis()]),
-        attr_vis,
-    )
-
+    # L2: 实体水体（明渠南臂/东臂、跌水梯级水池、主水池）+ 三道带挡墙堰口 + 隐藏暗道
+    # 水流路径中心线不是实体构件，模型里不再放这条曲线（只在计算/图纸标注中使用）。
     eff_channel_width = params.resolve_crowd_flow().effective_channel_width_b
     attr = rhino3dm.ObjectAttributes()
     attr.LayerIndex = layers["L2_Visible_Water_Loop"]

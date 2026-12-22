@@ -652,14 +652,7 @@ def _build_water_and_weirs_layers(
     """L2_Water_and_Weirs 与 L2_Hidden_Pump_Pipe: 曲水明渠、跌水、主水池、东北静水镜池、精细堰体与暗管泵房。"""
     trench_depth = getattr(params, "pool_trench_depth_m", 0.65)
     trench_y0 = track.trench_south_y
-    wps = water.get_waypoints()
-
-    vis_pl = rhino3dm.Polyline([rhino3dm.Point3d(q.x, q.y, q.z) for q in water.plan_axis()])
-    model.Objects.AddPolyline(
-        vis_pl,
-        _make_attrs(layer_water, "Water_Loop_Visible_P1_to_P5", color_rgb=(2, 132, 199)),
-    )
-
+    # 水流路径中心线不是实体构件，模型里不再放这条曲线（只在计算/图纸标注中使用）。
     _add_brep_safe(model, _make_polygon_brep(*water_detail.south_water(params)),
                    _make_attrs(layer_water, "Water_Channel_South_Arm", mats["water_pool"], (35, 145, 200)))
     water_solids = water_detail.wet_boxes(params, site, track)

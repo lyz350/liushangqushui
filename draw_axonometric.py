@@ -272,7 +272,7 @@ def build_L2(L):
     for name, material, poly, z0, z1 in bank_polygons(p):
         L.poly([(x, y, z1) for x, y in poly], '#a29077' if material == 'bluestone' else '#175a78',
                ec='#4a6476', lw=.45, bias=350)
-    L.line([(q.x, q.y, q.z) for q in water.plan_axis()], WATER_COL, lw=1.9, bias=500)
+    # 水流路径中心线不是实体构件，轴测图不再画这条线。
     hid = [(q.x, q.y, q.z) for q in water.get_hidden_return_polyline()]
     L.line(hid, HIDDEN_COL, lw=2.2, ls=(0, (5, 3)), bias=500, marker='s', ms=4)
     L.text(hid[2][0], hid[2][1], hid[2][2], '地下泵房', size=10, color=HIDDEN_COL, dy=-14, bias=2000)
