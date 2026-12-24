@@ -15,7 +15,7 @@ import re
 import unicodedata
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 
 import matplotlib
 
@@ -39,7 +39,7 @@ CW = (W_MM - 2 * MARGIN - 11 * GUT) / 12.0
 FULL = W_MM - 2 * MARGIN
 TOP = 86.0
 BOTTOM = H_MM - MARGIN - 14 - 6
-PNG_DPI = 150
+PNG_DPI = 200
 INK, MUTED, WATER, AMBER, RED, LINE = '#0f172a', '#475569', '#0284c7', '#d97706', '#dc2626', '#cbd5e1'
 GREEN, VIOLET, BG = '#16a34a', '#7c3aed', '#f8fafc'
 NOLEAD = '，。、；：！？）》」”,.;:)!?'
@@ -107,6 +107,29 @@ def load_img(path, crop=None, auto=False, pad=0.008, max_side=3600):
     return np.asarray(im)
 
 
+def load_photo_cover(path, target_ratio, anchor_x=0.5, anchor_y=0.5, max_side=2400):
+    '''读取实拍照片并按 target_ratio (w/h) 等比居中裁切铺满，不拉伸不变形。'''
+    full = os.path.join(HERE, path)
+    if not os.path.exists(full):
+        return None
+    im = ImageOps.exif_transpose(Image.open(full)).convert('RGB')
+    w, h = im.size
+    cur_ratio = w / float(h)
+    if cur_ratio > target_ratio:
+        nw = int(round(h * target_ratio))
+        x0 = int(round((w - nw) * max(0.0, min(1.0, anchor_x))))
+        box = (x0, 0, x0 + nw, h)
+    else:
+        nh = int(round(w / target_ratio))
+        y0 = int(round((h - nh) * max(0.0, min(1.0, anchor_y))))
+        box = (0, y0, w, y0 + nh)
+    im = im.crop(box)
+    if max(im.size) > max_side:
+        s = max_side / float(max(im.size))
+        im = im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
+    return np.asarray(im)
+
+
 def img_aspect(path):
     full = os.path.join(HERE, path)
     if not os.path.exists(full):
@@ -149,6 +172,17 @@ class Board:
         ax.set_axis_off()
         ax.imshow(arr, interpolation='lanczos')
         ax.set_anchor('C')
+
+    def photo(self, path, x, y, w, h, anchor_x=0.5, anchor_y=0.5):
+        arr = load_photo_cover(path, w / float(h), anchor_x=anchor_x, anchor_y=anchor_y)
+        if arr is None:
+            self.placeholder(x, y, w, h, '缺图：' + path)
+            return
+        ax = self._ax(x, y, w, h)
+        ax.set_axis_off()
+        ax.imshow(arr, interpolation='lanczos')
+        ax.set_aspect('auto')
+        self.ov.add_patch(Rectangle((x, y), w, h, fill=False, ec=LINE, lw=0.5))
 
     def placeholder(self, x, y, w, h, text, size=8.4):
         self.ov.add_patch(Rectangle((x, y), w, h, fill=False, ec=RED, lw=0.9, ls=(0, (4, 3))))
@@ -274,28 +308,40 @@ def board_one(rows, rec, gh, pdf, png):
     h1 = 156
     mod_img(bd, cx(0), y, w7, h1, 'B1-01', '场地关系与到达方向', 'v2_site_context.png', scale='底图 ABCD楼.dwg',
             crop=(0.08, 0.22, 0.88, 0.66),
-            note='红框＝设计范围 %.1f × %.1f m；绿箭头＝西入口（日常，南北直跑楼梯）；蓝箭头＝东入口（主要/仪式性）；'
-                 '紫箭头＝C 楼檐廊（课间人流到达）' % (p.site_length_x, p.site_depth_y))
+            note='红框＝设计范围 %.1f × %.1f m；绿箭头＝西入口（日常，窄楼梯直面停车区）；蓝箭头＝东入口（主要/仪式性）；'
+                 '紫箭头＝C 楼檐廊（潜在到达，午间实拍几乎无人）' % (p.site_length_x, p.site_depth_y))
     bx = cx(7)
-    bd.module(bx, y, w5, h1, 'B1-02', '场地现状 · 核心问题 · 设计目标', RED)
+    bd.module(bx, y, w5, h1, 'B1-02', '场地现状 · 核心问题 · 设计目标', AMBER, '工作日午间实拍')
     pw = (w5 - 8 - 2 * 3) / 3.0
-    for i, t in enumerate(['待补：现场照片 ①' + NL + '（石子干池）', '待补：现场照片 ②' + NL + '（灌木台阶）',
-                           '待补：现场照片 ③' + NL + '（檐廊人流）']):
-        bd.placeholder(bx + 4 + i * (pw + 3), y + 13, pw, 44, t)
-    bd.text(bx + 4, y + 60, '人流记录模板（待实测后填写，人流假设见 B1-06）', size=8.4, color=RED, weight='bold')
-    ty = y + 67
-    tb = bd.table(bx + 4, ty, [50, 60, 54, 54], ['时段', '位置', '通过人数', '停留人数'],
-                  [['课间 10 min', '檐廊 / 台阶', '', ''], ['上课平峰', '檐廊 / 台阶', '', ''], ['', '', '', '']],
-                  rh=6.5, dashed=True)
+    ph = 44.0
+    photos = [
+        ('site_photos/01_gravel_pool_and_shrubs.jpg', '① 干涸卵石池与灌木', 0.50, 0.56),
+        ('site_photos/02_west_stair_and_parking.jpg', '② 窄楼梯直面停车区', 0.50, 0.42),
+        ('site_photos/03_empty_deck_and_colonnade.jpg', '③ 空荡平台与孤立展架', 0.50, 0.68),
+    ]
+    for i, (pth, cap, ax_, ay_) in enumerate(photos):
+        px = bx + 4 + i * (pw + 3)
+        bd.photo(pth, px, y + 12.5, pw, ph, anchor_x=ax_, anchor_y=ay_)
+        bd.text(px + 0.5, y + 12.5 + ph + 1.0, cap, size=7.6, color=MUTED, w=pw - 1)
+    bd.text(bx + 4, y + 62.5, '人流观察与模拟表（实拍几乎无穿行；激活后数值为模拟假设）', size=8.0, color=AMBER, weight='bold')
+    ty = y + 68.5
+    tb = bd.table(bx + 4, ty, [48, 44, 62, 62], ['时段', '口径', '通过人数', '停留 / 在场'],
+                  [['工作日午间', '实拍观察', '≈ 0（无穿行）', '仅 1 人活动*'],
+                   ['课间 10 min', '模拟假设', '%d（假设）' % dp['peak_10min_passers'], '%d（同时停留）' % dp['peak_simultaneous_dwell']],
+                   ['上课平峰', '模拟假设', '—', '%d（同时停留）' % dp['offpeak_simultaneous_dwell']]],
+                  rh=6.6, size=8.0, dashed=False)
     txt = NL.join([
-        '现状：水池铺满石子、三级台阶种满灌木，下沉广场只被穿过，不被停留。',
-        '核心问题：① 台阶与水池都“失活”；② 檐廊课间人流无处驻足；③ 学院作品缺少日常展示界面。',
-        '服务对象：课间穿行与短暂停留的师生、展览观众、轮椅使用者。',
-        '设计目标：把最外一级台阶交给水（曲水明渠），在水池里做一圈“流走又回来”的展柜；'
-        '第一/二级台阶作为站立观赏区；保留高差边界、檐廊通行、既有水池与建筑界面。',
-        '设计标高：现状无法实测（石子与灌木覆盖），按整合书采用 0.00 / -0.50 / -1.00，水面 %.2f，池底 %.2f。'
+        '现状（工作日午间实拍）：水池干涸铺满卵石并散落空心砖，排水篦子外露；三级台阶被修剪灌木封死；'
+        '西楼梯窄陡且顶端直面停放车辆；木平台与室内门厅冷清，几乎无人穿行。',
+        '核心问题：① 台阶与水池均“失活”，且被灌木与停车截断；② 场馆界面封闭、缺乏可达性与驻足理由；'
+        '③ 学院作品缺少日常展示载体。',
+        '服务对象：教学楼师生、展览观众、轮椅使用者与校园漫步者。',
+        '设计目标：重塑消极死角——将最外一级台阶交给水（曲水明渠），池内做循环浮展柜（悬臂 %.2f m 更近南侧观展）；'
+        '第一/二级台阶恢复为可达观赏区。' % p.arm_length_m,
+        '数据口径：人流表为模拟值；*午间抓拍组图内仅见 1 位长者在平台活动（无正脸照未入展板）；'
+        '设计标高按整合书取 0.00 / -0.50 / -1.00，水面 %.2f，池底 %.2f。'
         % (p.pool_water_z, p.pool_bottom_z)])
-    bd.text(bx + 4, tb + 4, txt, size=9.8, w=w5 - 12)
+    bd.text(bx + 4, tb + 3.5, txt, size=8.85, w=w5 - 10)
     y += h1 + GUT
 
     # ---- R2: B1-03 账本 + B1-04 声景分析
@@ -398,8 +444,8 @@ def board_one(rows, rec, gh, pdf, png):
     height = y + h4 - sy - 14
     if height > 25:
         bd.image('v2_circulation_and_widths.png', rx, sy + 3, rw, height, crop=(0., 0., 1., .82))
-        bd.text(rx, y + h4 - 8, '到达与通行    课间停留 %d 人，平峰 %d 人，均待实测。' %
-                (dp['peak_simultaneous_dwell'], dp['offpeak_simultaneous_dwell']), size=8.6, color=MUTED)
+        bd.text(rx, y + h4 - 8, '到达与通行    激活后课间停留 %d 人，平峰 %d 人（模拟假设，午间实拍几乎无人）。' %
+                (dp['peak_simultaneous_dwell'], dp['offpeak_simultaneous_dwell']), size=8.2, color=MUTED)
     bd.footer('单一真源 SiteParameters → E0..E3 台阶边线派生曲水、三堰、轨道、展板、亭簇与桥位  →  详见 A1-02 空间方案与效果校核')
     bd.save(pdf, png)
 
@@ -457,8 +503,8 @@ def board_two(rows, rec, gh, pdf, png):
     bd.image(RENDER if ready_v4 else PROJECTION, vx, y+131, 92, 51.75)
     bd.text(vx, y+185, 'V4  一级看三跌  ·  眼高 1.60 m' + ('' if ready_v4 else '  ·  实体投影'),
             size=9.1, color=INK, weight='bold')
-    bd.text(vx, y+191, '每道取 %d 点，依次可见 %s 点。' % (
-        sheets[0]['total'], ' / '.join(str(t['visible']) for t in sheets)), size=8.7, color=MUTED)
+    bd.text(vx, y+191, 'R13 渲染每道 %d 点可见 %s；R14 悬臂加长后待重渲。' % (
+        sheets[0]['total'], '/'.join(str(t['visible']) for t in sheets)), size=7.8, color=MUTED, w=92)
     bd.text(vx, y+196, '左前为浮觞出水点，右侧为东桥。', size=8.7, color=MUTED)
     y += h + GUT
 
@@ -487,15 +533,19 @@ def board_two(rows, rec, gh, pdf, png):
     mod_img(bd, cx(4), y, span(5), h, 'B2-07', '检修与水质维护 · 井框 1.36 m 方，净口 1.30 m 方', 'v2_maintenance_and_water_quality.png', VIOLET, '示意', auto=True)
     nx, nw = cx(9), span(3)
     bd.module(nx, y, nw, h, 'B2-11', '设计说明', GREEN)
+    cm = conflict_metrics()
+    arm_m = p.arm_length_m
+    case_kg = cm['c4']['case_kg'] if cm else 65.3
+    moment_knm = cm['c4']['large_kNm'] if cm else 1.63
     notes = NL.join([
         '渠内曲岸',
         '七处圆头矶交替伸出 0.82 m，渠底嵌深色石带。净宽至少 1.18 m，额定流速 0.20–0.34 m/s。渠首抬高 20.7 mm，返边余 29.3 mm。',
         '',
-        '四种展品',
+        '四种展品（R14 悬臂 %.2f m）' % arm_m,
         'S  双面微缩图纸，5 柜，长 0.60 m',
         'M  单体建筑模型，10 柜，长 0.80 m',
         'L  群体或场地模型，4 柜，长 1.04 m',
-        '轨道柜同深 0.44 m，等中心距 2.463 m。最大柜约 65 kg，悬臂弯矩 1.31 kN·m，待结构复核。',
+        '轨道柜同深 0.44 m，等中心距 2.463 m。最大柜约 %.0f kg，悬臂弯矩 %.2f kN·m（待结构复核）。' % (case_kg, moment_knm),
         '',
         'R10b 石栏    老师建议全长防护，品丞 12 月 14 日定案',
         '两侧全长 1.10 m，净缝 < 86 mm，底封实。三项高度数值满足，用地归类和防攀构造待报审核定。',
@@ -575,12 +625,12 @@ def board_two(rows, rec, gh, pdf, png):
         tw_ = aw_ - fig_w - 6
         ty_ = bd.table(tx_, y + 12, [22, tw_ * 0.47 - 11, tw_ * 0.53 - 11], ['矛盾', '量化', '推荐'], rows_, rh=8.6,
                        size=8.6)
-        bd.text(tx_, ty_ + 3, ('R12 账本 %.2f m²，误差 0，评分 %.2f。东入口在场地内无解，'
+        bd.text(tx_, ty_ + 3, ('现行账本 %.2f m²，误差 0，评分 %.2f。东入口在场地内无解，'
                                '最小让步为 0.90 m 甲板（遮挡跌水 %.2f m²）。') % (cm['ledger_unchanged']['sum'],
                                                                 cm['ledger_unchanged']['score'],
                                                                 c1['D']['cascade_cover_m2']),
                 size=8.6, color=MUTED, w=tw_)
-    bd.footer('R13   /   设计标高与人流待实测    ·    7 张构造节点另附 PDF（07 已撤）    ·    用地归类与防攀构造待报审核定，拱脚承推、机械移载与水力待专业复核')
+    bd.footer('R16   /   工作日午间实拍已入板 · 人流为模拟假设    ·    7 张构造节点另附 PDF（07 已撤）    ·    用地归类与防攀构造待报审核定，拱脚承推、机械移载与水力待专业复核')
     bd.save(pdf, png)
 
 

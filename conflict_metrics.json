@@ -240,7 +240,7 @@
  "c2": {
   "geometry_check": {
    "plan_axis_m": 65.502,
-   "plan_visible_pct": 82.424,
+   "plan_visible_pct": 82.209,
    "channel_m2": 55.29,
    "basins_m2": 15.76,
    "lip_films_m2": 1.6,
@@ -253,46 +253,46 @@
     138.22,
     157.34
    ],
-   "drainback_upper_m3": 6.519
+   "drainback_upper_m3": 6.53
   },
   "geometry_total_m3_range": [
-   101.5,
-   102.65
+   117.01,
+   118.16
   ],
-  "api_total_m3": 28.72,
+  "api_total_m3": 28.73,
   "api_parts_m3": {
    "明渠": 9.21,
    "跌水池": 3.7,
    "水池浅区": 15.13,
-   "暗管": 0.69
+   "暗管": 0.7
   },
-  "trench_m3": 75.01,
+  "trench_m3": 90.51,
   "trench_dims": [
    24.6,
-   2.42,
+   2.92,
    1.26
   ],
-  "maintenance_md_trench_m3": 69.52,
+  "maintenance_md_trench_m3": 83.89,
   "submerged_cases_m3": 1.08,
   "equipment_m3": 1.0,
-  "total_m3": 103.65,
-  "ratio_vs_api": 3.61,
-  "turnover_full_min": 28.8,
-  "turnover_full_per_h": 2.08,
+  "total_m3": 119.15,
+  "ratio_vs_api": 4.15,
+  "turnover_full_min": 33.1,
+  "turnover_full_per_h": 1.81,
   "turnover_api_min": 8.0,
   "trip_time_min": 7.07,
   "filter_flow_m3h": 25.0,
-  "turnover_side_h": 4.15,
-  "turnover_side_per_d": 5.8,
+  "turnover_side_h": 4.77,
+  "turnover_side_per_d": 5.0,
   "drainback_m3": 5.04,
   "drainback_area_m2": 78.19,
   "drainback_rise_mm": 50.0,
   "water_surface_m2": 197.18,
   "evap_m3_d": 0.99,
   "backwash_m3_each": 5.09,
-  "leak_m3_d": 0.52,
-  "makeup_m3_d": 2.23,
-  "makeup_pct_v": 2.2,
+  "leak_m3_d": 0.6,
+  "makeup_m3_d": 2.31,
+  "makeup_pct_v": 1.9,
   "code_makeup_m3h": [
    6.48,
    10.8
@@ -305,12 +305,12 @@
   "storage_emergency_m3": 15.13,
   "full_flow_filter_area_m2": 8.64,
   "pool_section_api_m2": 0.615,
-  "pool_section_full_m2": 3.664,
+  "pool_section_full_m2": 4.294,
   "v_pool_api_mps": 0.098,
-  "v_pool_full_mps": 0.0164,
+  "v_pool_full_mps": 0.014,
   "gamma_api": 0.408,
-  "gamma_full": 2.44,
-  "trip_full_min": 27.6,
+  "gamma_full": 2.86,
+  "trip_full_min": 31.8,
   "side_filter_d_m": 1.2,
   "side_filter_rate_mph": 22.1
  },
@@ -318,9 +318,9 @@
   "q_m3h": 216.0,
   "v_pipe_mps": 1.222,
   "static_m": 1.35,
-  "api_head_m": 1.655,
-  "api_loss_m": 0.305,
-  "api_kw": 1.498,
+  "api_head_m": 1.656,
+  "api_loss_m": 0.306,
+  "api_kw": 1.5,
   "api_eta": 0.65,
   "full_clean_m": 4.16,
   "full_dirty_m": 8.56,
@@ -332,7 +332,7 @@
   ],
   "stack_clean": {
    "静扬程": 1.35,
-   "管道沿程+局部(API)": 0.305,
+   "管道沿程+局部(API)": 0.306,
    "毛发收集器": 0.3,
    "砂缸": 1.5,
    "UV": 0.3,
@@ -341,7 +341,7 @@
   },
   "stack_dirty": {
    "静扬程": 1.35,
-   "管道沿程+局部(API)": 0.305,
+   "管道沿程+局部(API)": 0.306,
    "毛发收集器": 1.0,
    "砂缸": 5.0,
    "UV": 0.5,
@@ -401,12 +401,12 @@
   "side_kw": 0.94
  },
  "c4": {
-  "case_y": 8.65,
-  "case_face_y": 8.43,
-  "trench_south_y": 8.28,
+  "case_y": 8.15,
+  "case_face_y": 7.93,
+  "trench_south_y": 7.78,
   "pool_edge_y": 6.6,
-  "shallow_band_m": 1.68,
-  "edge_to_case_m": 1.83,
+  "shallow_band_m": 1.18,
+  "edge_to_case_m": 1.33,
   "trench_edge_to_case_m": 0.15,
   "turn_x": [
    0.9,
@@ -419,9 +419,9 @@
   "weir3_x": 24.6,
   "medium_kg": 48.3,
   "mass_delta_kg": 17.0,
-  "medium_kNm": 0.971,
-  "large_kNm": 1.313,
-  "delta_kNm": 0.341,
+  "medium_kNm": 1.208,
+  "large_kNm": 1.633,
+  "delta_kNm": 0.425,
   "case_glass_m2": 1.248,
   "case_kg": 65.3,
   "persons_needed": 3,
@@ -433,19 +433,19 @@
    0.625,
    2.225,
    6.6,
-   8.13
+   7.63
   ],
   "platform_east": [
    22.375,
    23.975,
    6.6,
-   8.13
+   7.63
   ],
   "nearshore_band_y": 8.6,
-  "platform_area_m2": 2.45,
+  "platform_area_m2": 1.65,
   "platform_to_case_m": 0.3,
   "platform_east_to_weir3_m": 0.62,
-  "platform_to_intake_m": 1.39,
+  "platform_to_intake_m": 1.88,
   "west_exit": [
    2.15,
    3.35,
@@ -458,15 +458,15 @@
   "case_turn_top_z": -1.135,
   "service_case_bottom_z": -0.99,
   "slide_step_m": 0.01,
-  "pool_water_after_platform_m2": 98.41,
+  "pool_water_after_platform_m2": 99.21,
   "submergence_after_platform": true,
   "effective_depth_m": 1.41,
   "required_depth_m": 1.38,
   "nearshore_depth_m": 1.41,
-  "nearshore_shortfall_m": 0.32,
+  "nearshore_shortfall_m": 0.82,
   "arm_for_2m_buffer_m": 1.73,
-  "arm_locked_m": 2.05,
-  "davit_reach_m": 2.25,
+  "arm_locked_m": 2.55,
+  "davit_reach_m": 2.75,
   "davit_lift_m": 1.33,
   "cover_on_drawdown_m": 0.26,
   "lower_case_top_z": -1.66,
@@ -480,9 +480,9 @@
  },
  "c5": {
   "free_area_sensitivity_m2": 98.0,
-  "drainback_high_m3": 6.519,
-  "pool_storage_high_drainback_m3": 17.98,
-  "normal_reserve_high_drainback_m3": 3.28,
+  "drainback_high_m3": 6.53,
+  "pool_storage_high_drainback_m3": 17.97,
+  "normal_reserve_high_drainback_m3": 3.27,
   "basin_area_m2": 9.45,
   "basin_full_m3": 0.756,
   "basin_live_m3": 0.189,
@@ -550,6 +550,6 @@
   "sum": 426.72,
   "error": 0.0,
   "net_viewing": 119.02,
-  "score": 95.04
+  "score": 95.0
  }
 }
